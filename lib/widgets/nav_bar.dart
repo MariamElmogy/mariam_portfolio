@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
 
 import '../utils/url_launcher_helper.dart';
+import '../utils/download_helper.dart';
 
 class NavBar extends StatefulWidget {
   final VoidCallback onHeroTap;
@@ -297,7 +298,7 @@ class _ResumeButtonState extends State<_ResumeButton> {
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: GestureDetector(
-        onTap: () => launchLink(PortfolioData.resumeUrl),
+        onTap: () => downloadFile(PortfolioData.resumeUrl),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           width: widget.fullWidth ? double.infinity : null,
