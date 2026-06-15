@@ -1,0 +1,5 @@
+{
+  "outputDirectory": "build/web",
+  "buildCommand": "echo 'Pre-built Flutter web app'",
+  "framework": null
+}
