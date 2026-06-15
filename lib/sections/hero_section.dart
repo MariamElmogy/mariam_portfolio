@@ -268,7 +268,7 @@ class _HeroSectionState extends State<HeroSection>
                                       url: PortfolioData.resumeUrl,
                                       tooltip: 'Resume',
                                       isMaterial: true,
-                                      isDownload: true,
+                                      isDownload: false,
                                     ),
                                   ],
                                 ],

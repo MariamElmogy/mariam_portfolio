@@ -1,4 +1,4 @@
 class PdfData {
   static const String pdfUrl =
-      'assets/pdf/Mariam_Elmogy_Flutter_Developer.pdf';
+      'https://drive.google.com/file/d/1bpXYWNb1T7EGJlUUAMYa6DVewcWwTjyT/view?usp=sharing';
 }
