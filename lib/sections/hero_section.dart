@@ -191,7 +191,7 @@ class _HeroSectionState extends State<HeroSection>
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 620),
                       child: Text(
-                        'Flutter developer with 2+ years building and shipping '
+                        'Flutter developer with 3+ years building and shipping '
                         'cross-platform mobile apps. Currently the sole Flutter '
                         'developer at Leggera Techs, owning four production apps '
                         'end-to-end — architecture, development, testing, and '

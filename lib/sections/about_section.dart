@@ -74,7 +74,7 @@ class AboutSection extends StatelessWidget {
         Text('Mariam Elmogy', style: theme.textTheme.headlineLarge),
         const SizedBox(height: 20),
         Text(
-          'Flutter developer with 2+ years building and shipping '
+          'Flutter developer with 3+ years building and shipping '
           'cross-platform mobile apps. Currently at Leggera Techs, I own '
           'four production apps end-to-end — from architecture decisions '
           'and feature development through to App Store and Google Play release.',
@@ -94,7 +94,7 @@ class AboutSection extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: StatCard(value: '2+', label: 'Years Experience'),
+              child: StatCard(value: '3+', label: 'Years Experience'),
             ),
             const SizedBox(width: 16),
             Expanded(
