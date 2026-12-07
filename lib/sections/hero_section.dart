@@ -219,7 +219,7 @@ class _HeroSectionState extends State<HeroSection>
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        'Alexandria, Egypt',
+                        'Cairo, Egypt',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: AppColors.textSecondary.withValues(alpha: 0.9),
                             ),
