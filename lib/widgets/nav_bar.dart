@@ -80,12 +80,12 @@ class _NavBarState extends State<NavBar> {
                             setState(() => _menuOpen = !_menuOpen),
                       )
                     else ...[
+                      _NavLink('Projects', () =>
+                          _handleNavTap(widget.onProjectsTap)),
                       _NavLink('About', () =>
                           _handleNavTap(widget.onAboutTap)),
                       _NavLink('Experience', () =>
                           _handleNavTap(widget.onExperienceTap)),
-                      _NavLink('Projects', () =>
-                          _handleNavTap(widget.onProjectsTap)),
                       _NavLink('Skills', () =>
                           _handleNavTap(widget.onSkillsTap)),
                       _NavLink('Contact', () =>
@@ -113,12 +113,12 @@ class _NavBarState extends State<NavBar> {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Column(
                       children: [
+                        _MobileNavLink('Projects', () =>
+                            _handleNavTap(widget.onProjectsTap)),
                         _MobileNavLink('About', () =>
                             _handleNavTap(widget.onAboutTap)),
                         _MobileNavLink('Experience', () =>
                             _handleNavTap(widget.onExperienceTap)),
-                        _MobileNavLink('Projects', () =>
-                            _handleNavTap(widget.onProjectsTap)),
                         _MobileNavLink('Skills', () =>
                             _handleNavTap(widget.onSkillsTap)),
                         _MobileNavLink('Contact', () =>

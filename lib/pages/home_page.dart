@@ -82,15 +82,15 @@ class _HomePageState extends State<HomePage> {
                       ),
                       ScrollReveal(
                         delay: const Duration(milliseconds: 0),
+                        child: ProjectsSection(key: _projectsKey),
+                      ),
+                      ScrollReveal(
+                        delay: const Duration(milliseconds: 0),
                         child: AboutSection(key: _aboutKey),
                       ),
                       ScrollReveal(
                         delay: const Duration(milliseconds: 80),
                         child: WorkExperienceSection(key: _experienceKey),
-                      ),
-                      ScrollReveal(
-                        delay: const Duration(milliseconds: 0),
-                        child: ProjectsSection(key: _projectsKey),
                       ),
                       ScrollReveal(
                         delay: const Duration(milliseconds: 0),
