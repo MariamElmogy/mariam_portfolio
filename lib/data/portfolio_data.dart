@@ -1,6 +1,6 @@
 import 'package:mariam_portfolio/utils/pdf_data.dart';
 
-enum ProjectStatus { live, production, freelance, openSource }
+enum ProjectStatus { live, production, freelance, openSource, testing }
 
 class Project {
   final String title;
@@ -109,10 +109,11 @@ class PortfolioData {
       location: 'Remote',
       period: 'Mar 2025 – Present',
       summary:
-          'Flutter developer owning four production apps end-to-end: '
+          'Sole Flutter developer owning six Flutter projects end-to-end: '
           'architecture, development, testing, and App Store / Google Play release.',
       bullets: [
-        'Built and launched Misimu, a live e-commerce app on the App Store, covering product browsing, cart, and checkout.',
+        'Supported habit selection in Rawa for the Saudi market with AI assessment, a custom-path option, and subscription plans; the habit app is in final testing.',
+        'Built and launched Misimu, a live e-commerce app on the App Store, covering product browsing, cart, and checkout.'
         'Developed a white-label laboratory app for chemists and customers with a configurable white-labelling system and custom flavors module.',
         'Built an ebook and audiobook platform with in-app purchases and subscription plans for one-time purchase and subscriber access.',
         'Partnered with the QA team across testing phases to stabilize releases before each launch.',
@@ -183,7 +184,7 @@ class PortfolioData {
       role: 'Software Engineer → CTO',
       company: 'ROV Student Team',
       location: 'Alexandria, Egypt',
-      period: 'Jan 2021 – Aug 2022',
+      period: 'Jun 2021 – Jun 2022',
       summary:
           'Promoted to CTO; developed image-processing software for underwater '
           'navigation and a VR demo in Unity for the MATE ROV competition.',
@@ -197,6 +198,14 @@ class PortfolioData {
   ];
 
   static const projects = <Project>[
+    Project(
+      title: 'Rawa — Habit App',
+      status: ProjectStatus.testing,
+      description:
+          'Habit and productivity app for the Saudi market: AI habit assessment, '
+          'a custom-path option, and subscription plans. In final testing, release pending.',
+      techTags: ['Flutter', 'Dart', 'AI', 'Subscriptions', 'REST APIs'],
+    ),
     Project(
       title: 'Misimu — E-commerce App',
       status: ProjectStatus.live,
@@ -247,14 +256,14 @@ class PortfolioData {
         'Audio Playback',
       ],
       screenshotUrls: [
-        'assets/images/audio_page.png',
         'assets/images/book_home.png',
         'assets/images/book_detail.png',
+        'assets/images/audio_page.png',
       ]
     ),
     Project(
       title: 'Selsal — Real Estate App',
-      status: ProjectStatus.freelance,
+      status: ProjectStatus.live,
       description:
           'A real estate app for the KSA market that lets buyers track construction '
           'and handover progress on their properties in real time.',
@@ -419,7 +428,7 @@ class PortfolioData {
   ];
 
   static const awards = <String>[
-    'MATE ROV Competition — Best Engineering Presentation Award (2022)',
-    'MATE ROV Competition — Best Programming & Image Processing Award (2022)',
+    'MATE ROV Competition — Best Programming & Image Processing and Best Engineering Presentation (2022); 2nd Place (2021)',
+    'Underwater Robotics Competition — 3rd Place, AUV Category, and Best Engineering Presentation (2022)',
   ];
 }

@@ -23,7 +23,7 @@ class ProjectsSection extends StatelessWidget {
               eyebrow: 'My Projects',
               prefix: "What I've",
               highlight: 'Built',
-              subtitle: 'A selection of mobile apps I\'ve shipped.',
+              subtitle: 'A selection of the mobile apps I\'ve built and shipped.',
             ),
             _ProjectGrid(
               projects: PortfolioData.projects,

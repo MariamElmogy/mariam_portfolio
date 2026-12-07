@@ -193,9 +193,11 @@ class _HeroSectionState extends State<HeroSection>
                       child: Text(
                         'Flutter developer with 3+ years building and shipping '
                         'cross-platform mobile apps. Currently the sole Flutter '
-                        'developer at Leggera Techs, owning four production apps '
+                        'developer at Leggera Techs, owning six Flutter projects '
                         'end-to-end — architecture, development, testing, and '
-                        'App Store / Google Play release.',
+                        'App Store / Google Play release. Two of my apps are live '
+                        'on the App Store. I build in Arabic and English with full '
+                        'RTL support.',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                               fontSize: isMobile ? 15 : 17,
                             ),

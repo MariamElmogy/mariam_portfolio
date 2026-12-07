@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../data/portfolio_data.dart';
 import '../theme/app_theme.dart';
+import '../utils/url_launcher_helper.dart';
 import 'card_link_button.dart';
 import 'project_image_placeholder.dart';
 
@@ -21,6 +23,7 @@ class _ProjectCardState extends State<ProjectCard> {
     ProjectStatus.production => AppColors.production,
     ProjectStatus.freelance => AppColors.freelance,
     ProjectStatus.openSource => AppColors.openSource,
+    ProjectStatus.testing => AppColors.cyan,
   };
 
   String get _statusLabel => switch (widget.project.status) {
@@ -28,6 +31,7 @@ class _ProjectCardState extends State<ProjectCard> {
     ProjectStatus.production => 'Production',
     ProjectStatus.freelance => 'Freelance',
     ProjectStatus.openSource => 'Open Source',
+    ProjectStatus.testing => 'In Testing',
   };
 
   @override
@@ -95,42 +99,55 @@ class _ProjectCardState extends State<ProjectCard> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        // Status badge
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: statusColor.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: statusColor.withValues(alpha: 0.3),
+                        // Status badge + store link
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: statusColor.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                  color: statusColor.withValues(alpha: 0.3),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 6,
+                                    height: 6,
+                                    decoration: BoxDecoration(
+                                      color: statusColor,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    _statusLabel,
+                                    style: TextStyle(fontFamily: 'Inter',
+                                      color: statusColor,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: 0.3,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 6,
-                                height: 6,
-                                decoration: BoxDecoration(
-                                  color: statusColor,
-                                  shape: BoxShape.circle,
-                                ),
+                            const Spacer(),
+                            if (widget.project.appStoreUrl != null)
+                              _StoreLink(url: widget.project.appStoreUrl!),
+                            if (widget.project.playStoreUrl != null)
+                              _StoreLink(
+                                url: widget.project.playStoreUrl!,
+                                label: 'Google Play',
+                                icon: FontAwesomeIcons.googlePlay,
                               ),
-                              const SizedBox(width: 6),
-                              Text(
-                                _statusLabel,
-                                style: TextStyle(fontFamily: 'Inter',
-                                  color: statusColor,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                  letterSpacing: 0.3,
-                                ),
-                              ),
-                            ],
-                          ),
+                          ],
                         ),
                         const SizedBox(height: 12),
                         // Title
@@ -215,6 +232,62 @@ class _ProjectCardState extends State<ProjectCard> {
           ),
         ),
       ),
+      ),
+    );
+  }
+}
+
+// Compact store link shown next to the status badge, so the live apps are
+// always clickable on desktop and on touch screens.
+class _StoreLink extends StatefulWidget {
+  final String url;
+  final String label;
+  final IconData icon;
+
+  const _StoreLink({
+    required this.url,
+    this.label = 'App Store',
+    this.icon = FontAwesomeIcons.apple,
+  });
+
+  @override
+  State<_StoreLink> createState() => _StoreLinkState();
+}
+
+class _StoreLinkState extends State<_StoreLink> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = _hovered ? AppColors.accent : AppColors.textSecondary;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        onTap: () => launchLink(widget.url),
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 2),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FaIcon(widget.icon, size: 13, color: color),
+              const SizedBox(width: 5),
+              Text(
+                widget.label,
+                style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: color,
+                  decoration: TextDecoration.underline,
+                  decorationColor: color.withValues(alpha: 0.4),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

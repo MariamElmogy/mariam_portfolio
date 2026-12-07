@@ -76,16 +76,18 @@ class AboutSection extends StatelessWidget {
         Text(
           'Flutter developer with 3+ years building and shipping '
           'cross-platform mobile apps. Currently at Leggera Techs, I own '
-          'four production apps end-to-end — from architecture decisions '
-          'and feature development through to App Store and Google Play release.',
+          'six Flutter projects end-to-end — from architecture decisions '
+          'and feature development through to App Store and Google Play '
+          'release. Two of them are live on the App Store.',
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: 14),
         Text(
           'I care deeply about clean architecture, maintainable code, and '
-          'building apps that feel great to use. Whether it\'s real-time '
+          'building apps that feel great to use. I ship every app in Arabic '
+          'and English with full RTL support — whether it\'s real-time '
           'robot interaction over MQTT, in-app subscriptions, or a '
-          'white-label multi-flavor build — I enjoy the full depth of '
+          'white-label multi-flavor build, I enjoy the full depth of '
           'the Flutter ecosystem.',
           style: theme.textTheme.bodyLarge,
         ),
@@ -98,7 +100,7 @@ class AboutSection extends StatelessWidget {
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: StatCard(value: '6', label: 'Apps Shipped'),
+              child: StatCard(value: '6', label: 'Projects Owned'),
             ),
           ],
         ),
@@ -144,7 +146,7 @@ class _ProfilePhoto extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
         child: Image.asset(
-          'assets/images/me.jpg',
+          'assets/images/me.JPG',
           fit: BoxFit.cover,
           errorBuilder: (_, e, s) => Column(
             mainAxisAlignment: MainAxisAlignment.center,
