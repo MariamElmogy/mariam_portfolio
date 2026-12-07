@@ -63452,7 +63452,7 @@ j=A.cj(new A.dc(0.2,0.7,B.ba),o,d)
 i=A.fk(B.Bd,d,d,B.o.X(0.8),d,d,d,d,d,d,d,16,d,d)
 h=A.aw(a5).ok.z
 g=t.p
-j=A.fh(!1,A.bS(A.c([i,B.wa,A.aX("Alexandria, Egypt",d,d,d,h==null?d:h.kh(B.V.X(0.9)),d)],g),B.C,B.r,B.u),j)
+j=A.fh(!1,A.bS(A.c([i,B.wa,A.aX("Cairo, Egypt",d,d,d,h==null?d:h.kh(B.V.X(0.9)),d)],g),B.C,B.r,B.u),j)
 o=A.cj(new A.dc(0.3,0.8,B.ba),o,d)
 h=e.nM(0.3,0.8)
 i=e.a
