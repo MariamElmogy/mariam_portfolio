@@ -242,6 +242,7 @@ class PortfolioData {
       techTags: ['Flutter', 'Dart', 'Flavors', 'REST APIs', 'White-Label'],
       screenshotUrls: [
         'assets/images/lab-home-visit.jpg',
+        'assets/images/lab_customer_home.png',
         'assets/images/lab-book-test.jpg',
       ],
     ),
