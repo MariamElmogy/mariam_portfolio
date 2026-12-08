@@ -236,8 +236,7 @@ class PortfolioData {
           'codebase using Flutter flavors, with a configurable white-labelling system that lets '
           'each lab brand both apps independently.',
       techTags: ['Flutter', 'Dart', 'Flavors', 'REST APIs', 'White-Label'],
-      screenshotUrls: ['assets/images/sultan-home.jpg'],
-      ),
+            ),
     Project(
       title: 'Ebook & Audiobook Platform',
       status: ProjectStatus.production,
