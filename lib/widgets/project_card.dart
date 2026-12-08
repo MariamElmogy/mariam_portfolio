@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../utils/url_launcher_helper.dart';
 import 'card_link_button.dart';
 import 'project_image_placeholder.dart';
+import '../i18n/i18n.dart';
 
 class ProjectCard extends StatefulWidget {
   final Project project;
@@ -27,11 +28,11 @@ class _ProjectCardState extends State<ProjectCard> {
   };
 
   String get _statusLabel => switch (widget.project.status) {
-    ProjectStatus.live => 'Live',
-    ProjectStatus.production => 'Production',
-    ProjectStatus.freelance => 'Freelance',
-    ProjectStatus.openSource => 'Open Source',
-    ProjectStatus.testing => 'In Testing',
+    ProjectStatus.live => I18n.statusLive,
+    ProjectStatus.production => I18n.statusProduction,
+    ProjectStatus.freelance => I18n.statusFreelance,
+    ProjectStatus.openSource => I18n.statusOpenSource,
+    ProjectStatus.testing => I18n.statusTesting,
   };
 
   @override
@@ -128,7 +129,7 @@ class _ProjectCardState extends State<ProjectCard> {
                                   const SizedBox(width: 6),
                                   Text(
                                     _statusLabel,
-                                    style: TextStyle(fontFamily: 'Inter',
+                                    style: TextStyle(fontFamily: I18n.textFont,
                                       color: statusColor,
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,
@@ -144,7 +145,7 @@ class _ProjectCardState extends State<ProjectCard> {
                             if (widget.project.playStoreUrl != null)
                               _StoreLink(
                                 url: widget.project.playStoreUrl!,
-                                label: 'Google Play',
+                                label: I18n.googlePlay,
                                 icon: FontAwesomeIcons.googlePlay,
                               ),
                           ],
@@ -190,7 +191,7 @@ class _ProjectCardState extends State<ProjectCard> {
                                   ),
                                   child: Text(
                                     tag,
-                                    style: TextStyle(fontFamily: 'Inter',
+                                    style: TextStyle(fontFamily: I18n.textFont,
                                       color: AppColors.accent.withValues(
                                         alpha: 0.9,
                                       ),
@@ -213,12 +214,12 @@ class _ProjectCardState extends State<ProjectCard> {
                               if (widget.project.githubUrl != null)
                                 CardLinkButton(
                                   url: widget.project.githubUrl!,
-                                  label: 'View Source',
+                                  label: I18n.viewSource,
                                 ),
                               if (widget.project.websiteUrl != null)
                                 CardLinkButton(
                                   url: widget.project.websiteUrl!,
-                                  label: 'View Project',
+                                  label: I18n.viewProject,
                                 ),
                             ],
                           ),
@@ -241,12 +242,12 @@ class _ProjectCardState extends State<ProjectCard> {
 // always clickable on desktop and on touch screens.
 class _StoreLink extends StatefulWidget {
   final String url;
-  final String label;
+  final String? label;
   final IconData icon;
 
   const _StoreLink({
     required this.url,
-    this.label = 'App Store',
+    this.label,
     this.icon = FontAwesomeIcons.apple,
   });
 
@@ -275,9 +276,9 @@ class _StoreLinkState extends State<_StoreLink> {
               FaIcon(widget.icon, size: 13, color: color),
               const SizedBox(width: 5),
               Text(
-                widget.label,
+                widget.label ?? I18n.appStore,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: I18n.textFont,
                   fontSize: 11.5,
                   fontWeight: FontWeight.w600,
                   color: color,

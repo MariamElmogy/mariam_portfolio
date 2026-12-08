@@ -5,6 +5,7 @@ import '../utils/responsive.dart';
 import '../widgets/content_container.dart';
 import '../widgets/project_card.dart';
 import '../widgets/section_title.dart';
+import '../i18n/i18n.dart';
 
 class ProjectsSection extends StatelessWidget {
   const ProjectsSection({super.key});
@@ -19,14 +20,14 @@ class ProjectsSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionTitle(
-              eyebrow: 'My Projects',
-              prefix: "What I've",
-              highlight: 'Built',
-              subtitle: 'A selection of the mobile apps I\'ve built and shipped.',
+            SectionTitle(
+              eyebrow: I18n.projectsEyebrow,
+              prefix: I18n.projectsPrefix,
+              highlight: I18n.projectsHighlight,
+              subtitle: I18n.projectsSubtitle,
             ),
             _ProjectGrid(
-              projects: PortfolioData.projects,
+              projects: I18n.projects,
               crossAxisCount: crossAxisCount,
             ),
           ],

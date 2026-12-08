@@ -3,6 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../theme/app_theme.dart';
 import '../utils/download_helper.dart';
 import '../utils/url_launcher_helper.dart';
+import '../i18n/i18n.dart';
 
 class HeroPrimaryButton extends StatefulWidget {
   final String label;
@@ -50,7 +51,7 @@ class _HeroPrimaryButtonState extends State<HeroPrimaryButton> {
             children: [
               Text(
                 widget.label,
-                style: TextStyle(fontFamily: 'Inter',
+                style: TextStyle(fontFamily: I18n.textFont,
                   color: Colors.white,
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -104,7 +105,7 @@ class _HeroSecondaryButtonState extends State<HeroSecondaryButton> {
           ),
           child: Text(
             widget.label,
-            style: TextStyle(fontFamily: 'Inter', 
+            style: TextStyle(fontFamily: I18n.textFont, 
               color: _hovered ? AppColors.accent : AppColors.textPrimary,
               fontSize: 15,
               fontWeight: FontWeight.w600,

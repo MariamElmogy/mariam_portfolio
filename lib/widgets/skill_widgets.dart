@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/portfolio_data.dart';
 import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
+import '../i18n/i18n.dart';
 
 class SkillRow extends StatelessWidget {
   final SkillGroup group;
@@ -46,7 +47,7 @@ class SkillRow extends StatelessWidget {
         Flexible(
           child: Text(
             group.title,
-            style: TextStyle(fontFamily: 'Poppins',
+            style: TextStyle(fontFamily: I18n.displayFont,
               color: AppColors.textPrimary,
               fontSize: 15,
               fontWeight: FontWeight.w600,
@@ -112,7 +113,7 @@ class _SkillChipState extends State<SkillChip> {
         ),
         child: Text(
           widget.label,
-          style: TextStyle(fontFamily: 'Inter',
+          style: TextStyle(fontFamily: I18n.textFont,
             color: _hovered ? AppColors.accent : AppColors.textSecondary,
             fontSize: 13,
             fontWeight: FontWeight.w500,

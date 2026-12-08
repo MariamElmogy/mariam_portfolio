@@ -1,30 +1,63 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'i18n/i18n.dart';
 import 'pages/home_page.dart';
 import 'theme/app_theme.dart';
 
 void main() {
+  I18n.lang = I18n.initialLang();
   runApp(const PortfolioApp());
 }
 
-class PortfolioApp extends StatelessWidget {
+class PortfolioApp extends StatefulWidget {
   const PortfolioApp({super.key});
 
   @override
+  State<PortfolioApp> createState() => _PortfolioAppState();
+}
+
+class _PortfolioAppState extends State<PortfolioApp> {
+  late AppLang _lang = I18n.initialLang();
+
+  void _setLang(AppLang value) {
+    if (value == _lang) return;
+    I18n.set(value);
+    setState(() => _lang = value);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Mariam Elmogy — Flutter Developer',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
-      scrollBehavior: const MaterialScrollBehavior().copyWith(
-        dragDevices: {
-          PointerDeviceKind.mouse,
-          PointerDeviceKind.touch,
-          PointerDeviceKind.stylus,
-          PointerDeviceKind.unknown,
-        },
+    I18n.lang = _lang;
+    final base = AppTheme.dark;
+    // Inter and Poppins have no Arabic glyphs, so the whole text theme moves
+    // to the Arabic face when the site is in Arabic.
+    final theme = I18n.isAr
+        ? base.copyWith(
+            textTheme: base.textTheme.apply(fontFamily: I18n.displayFont),
+          )
+        : base;
+
+    return LangScope(
+      onChanged: _setLang,
+      child: MaterialApp(
+        title: I18n.t('Mariam Elmogy — Flutter Developer',
+            'مريم الموجي — مطوّرة فلاتر'),
+        debugShowCheckedModeBanner: false,
+        theme: theme,
+        scrollBehavior: const MaterialScrollBehavior().copyWith(
+          dragDevices: {
+            PointerDeviceKind.mouse,
+            PointerDeviceKind.touch,
+            PointerDeviceKind.stylus,
+            PointerDeviceKind.unknown,
+          },
+        ),
+        builder: (context, child) => Directionality(
+          textDirection: I18n.isAr ? TextDirection.rtl : TextDirection.ltr,
+          child: child ?? const SizedBox.shrink(),
+        ),
+        home: const HomePage(),
       ),
-      home: const HomePage(),
     );
   }
 }

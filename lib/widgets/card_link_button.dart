@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../theme/app_theme.dart';
 import '../utils/url_launcher_helper.dart';
+import '../i18n/i18n.dart';
 
 // Generic outline button — GitHub / website
 class CardLinkButton extends StatefulWidget {
@@ -42,7 +43,7 @@ class _CardLinkButtonState extends State<CardLinkButton> {
             children: [
               Text(
                 widget.label,
-                style: TextStyle(fontFamily: 'Inter',
+                style: TextStyle(fontFamily: I18n.textFont,
                   color: _hovered ? Colors.white : AppColors.accent,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,

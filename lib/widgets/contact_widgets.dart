@@ -4,6 +4,7 @@ import '../data/portfolio_data.dart';
 import '../theme/app_theme.dart';
 import '../utils/download_helper.dart';
 import '../utils/url_launcher_helper.dart';
+import '../i18n/i18n.dart';
 
 class ContactEmailButton extends StatelessWidget {
   const ContactEmailButton({super.key});
@@ -14,7 +15,7 @@ class ContactEmailButton extends StatelessWidget {
       iconColor: AppColors.accent,
       icon: Icons.email_outlined,
       isMaterialIcon: true,
-      title: 'Email Me',
+      title: I18n.emailMe,
       subtitle: PortfolioData.email,
       onTap: () => launchEmail(PortfolioData.email),
     );
@@ -30,8 +31,8 @@ class ContactWhatsAppButton extends StatelessWidget {
       iconColor: const Color(0xFF25D366),
       icon: FontAwesomeIcons.whatsapp,
       isMaterialIcon: false,
-      title: 'WhatsApp',
-      subtitle: "Let's chat directly",
+      title: I18n.whatsapp,
+      subtitle: I18n.chatDirectly,
       onTap: () => launchLink(
           'https://wa.me/${PortfolioData.whatsappNumber.replaceAll('+', '')}'),
     );
@@ -119,7 +120,7 @@ class _ContactCardState extends State<_ContactCard> {
               // Title
               Text(
                 widget.title,
-                style: TextStyle(fontFamily: 'Inter',
+                style: TextStyle(fontFamily: I18n.textFont,
                   color: AppColors.textPrimary,
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
@@ -129,7 +130,7 @@ class _ContactCardState extends State<_ContactCard> {
               // Subtitle
               Text(
                 widget.subtitle,
-                style: TextStyle(fontFamily: 'Inter',
+                style: TextStyle(fontFamily: I18n.textFont,
                   color: AppColors.textSecondary.withValues(alpha: 0.7),
                   fontSize: 13,
                   fontWeight: FontWeight.w400,

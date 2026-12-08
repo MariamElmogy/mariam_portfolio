@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../i18n/i18n.dart';
 
 class StatCard extends StatelessWidget {
   final String value;
@@ -17,8 +18,8 @@ class StatCard extends StatelessWidget {
 
         final valueText = Text(
           value,
-          style: const TextStyle(
-            fontFamily: 'Poppins',
+          style: TextStyle(
+            fontFamily: I18n.displayFont,
             color: AppColors.accent,
             fontSize: 42,
             fontWeight: FontWeight.w700,

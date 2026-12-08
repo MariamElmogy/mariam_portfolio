@@ -5,6 +5,7 @@ import '../utils/responsive.dart';
 import '../widgets/content_container.dart';
 import '../widgets/experience_card.dart';
 import '../widgets/section_title.dart';
+import '../i18n/i18n.dart';
 
 class WorkExperienceSection extends StatelessWidget {
   const WorkExperienceSection({super.key});
@@ -19,11 +20,11 @@ class WorkExperienceSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionTitle(
-              eyebrow: 'Career',
-              prefix: 'Professional',
-              highlight: 'Journey',
-              subtitle: 'My career timeline and educational background.',
+            SectionTitle(
+              eyebrow: I18n.careerEyebrow,
+              prefix: I18n.careerPrefix,
+              highlight: I18n.careerHighlight,
+              subtitle: I18n.careerSubtitle,
             ),
             isMobile
                 ? _buildMobileLayout(context)
@@ -73,11 +74,11 @@ class _ExperienceColumn extends StatelessWidget {
       children: [
         _ColumnHeader(
           icon: Icons.work_outline_rounded,
-          label: 'Work Experience',
+          label: I18n.workExperience,
           color: AppColors.accent,
         ),
         const SizedBox(height: 20),
-        _Timeline(experiences: PortfolioData.experiences),
+        _Timeline(experiences: I18n.experiences),
       ],
     );
   }
@@ -94,11 +95,11 @@ class _EducationColumn extends StatelessWidget {
       children: [
         _ColumnHeader(
           icon: Icons.school_outlined,
-          label: 'Education',
+          label: I18n.educationLabel,
           color: AppColors.cyan,
         ),
         const SizedBox(height: 20),
-        ...PortfolioData.education.map(
+        ...I18n.education.map(
           (edu) => Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Container(
@@ -132,7 +133,7 @@ class _EducationColumn extends StatelessWidget {
                       const SizedBox(width: 12),
                       Text(
                         edu.period,
-                        style: TextStyle(fontFamily: 'Inter',
+                        style: TextStyle(fontFamily: I18n.textFont,
                           color: AppColors.cyan,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -155,7 +156,7 @@ class _EducationColumn extends StatelessWidget {
                       ),
                       child: Text(
                         edu.detail!,
-                        style: TextStyle(fontFamily: 'Inter',
+                        style: TextStyle(fontFamily: I18n.textFont,
                           color: AppColors.cyan,
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
@@ -171,11 +172,11 @@ class _EducationColumn extends StatelessWidget {
         const SizedBox(height: 28),
         _ColumnHeader(
           icon: Icons.workspace_premium_outlined,
-          label: 'Certifications',
+          label: I18n.certificationsLabel,
           color: AppColors.orange,
         ),
         const SizedBox(height: 16),
-        ...PortfolioData.certifications.map(
+        ...I18n.certificationItems.map(
           (cert) => Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Container(
@@ -219,7 +220,7 @@ class _EducationColumn extends StatelessWidget {
                       children: [
                         Text(
                           cert.title,
-                          style: TextStyle(fontFamily: 'Poppins',
+                          style: TextStyle(fontFamily: I18n.displayFont,
                             color: AppColors.textPrimary,
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -228,7 +229,7 @@ class _EducationColumn extends StatelessWidget {
                         const SizedBox(height: 3),
                         Text(
                           '${cert.issuer} · ${cert.year}',
-                          style: TextStyle(fontFamily: 'Inter',
+                          style: TextStyle(fontFamily: I18n.textFont,
                             color: AppColors.textSecondary,
                             fontSize: 12,
                           ),
@@ -245,7 +246,7 @@ class _EducationColumn extends StatelessWidget {
                     ),
                     child: Text(
                       cert.year,
-                      style: TextStyle(fontFamily: 'Inter',
+                      style: TextStyle(fontFamily: I18n.textFont,
                         color: AppColors.orange,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -257,15 +258,15 @@ class _EducationColumn extends StatelessWidget {
             ),
           ),
         ),
-        if (PortfolioData.awards.isNotEmpty) ...[
+        if (I18n.awards.isNotEmpty) ...[
           const SizedBox(height: 28),
           _ColumnHeader(
             icon: Icons.emoji_events_outlined,
-            label: 'Awards',
+            label: I18n.awardsLabel,
             color: AppColors.freelance,
           ),
           const SizedBox(height: 16),
-          ...PortfolioData.awards.map(
+          ...I18n.awards.map(
             (award) => Container(
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.all(16),
@@ -325,7 +326,7 @@ class _ColumnHeader extends StatelessWidget {
         const SizedBox(width: 12),
         Text(
           label,
-          style: TextStyle(fontFamily: 'Poppins',
+          style: TextStyle(fontFamily: I18n.displayFont,
             color: AppColors.textPrimary,
             fontSize: 17,
             fontWeight: FontWeight.w700,

@@ -7,6 +7,7 @@ import '../utils/responsive.dart';
 
 import '../utils/url_launcher_helper.dart';
 import '../utils/download_helper.dart';
+import '../i18n/i18n.dart';
 
 class NavBar extends StatefulWidget {
   final VoidCallback onHeroTap;
@@ -67,7 +68,9 @@ class _NavBarState extends State<NavBar> {
                   children: [
                     _Logo(onTap: widget.onHeroTap),
                     const Spacer(),
-                    if (isMobile)
+                    if (isMobile) ...[
+                      const _LangToggle(),
+                      const SizedBox(width: 6),
                       IconButton(
                         icon: Icon(
                           _menuOpen
@@ -78,22 +81,24 @@ class _NavBarState extends State<NavBar> {
                         ),
                         onPressed: () =>
                             setState(() => _menuOpen = !_menuOpen),
-                      )
-                    else ...[
-                      _NavLink('Projects', () =>
+                      ),
+                    ] else ...[
+                      _NavLink(I18n.navProjects, () =>
                           _handleNavTap(widget.onProjectsTap)),
-                      _NavLink('About', () =>
+                      _NavLink(I18n.navAbout, () =>
                           _handleNavTap(widget.onAboutTap)),
-                      _NavLink('Experience', () =>
+                      _NavLink(I18n.navExperience, () =>
                           _handleNavTap(widget.onExperienceTap)),
-                      _NavLink('Skills', () =>
+                      _NavLink(I18n.navSkills, () =>
                           _handleNavTap(widget.onSkillsTap)),
-                      _NavLink('Contact', () =>
+                      _NavLink(I18n.navContact, () =>
                           _handleNavTap(widget.onContactTap)),
                       const SizedBox(width: 20),
                       _GitHubButton(),
                       const SizedBox(width: 10),
                       _ResumeButton(),
+                      const SizedBox(width: 10),
+                      const _LangToggle(),
                     ],
                   ],
                 ),
@@ -113,15 +118,15 @@ class _NavBarState extends State<NavBar> {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Column(
                       children: [
-                        _MobileNavLink('Projects', () =>
+                        _MobileNavLink(I18n.navProjects, () =>
                             _handleNavTap(widget.onProjectsTap)),
-                        _MobileNavLink('About', () =>
+                        _MobileNavLink(I18n.navAbout, () =>
                             _handleNavTap(widget.onAboutTap)),
-                        _MobileNavLink('Experience', () =>
+                        _MobileNavLink(I18n.navExperience, () =>
                             _handleNavTap(widget.onExperienceTap)),
-                        _MobileNavLink('Skills', () =>
+                        _MobileNavLink(I18n.navSkills, () =>
                             _handleNavTap(widget.onSkillsTap)),
-                        _MobileNavLink('Contact', () =>
+                        _MobileNavLink(I18n.navContact, () =>
                             _handleNavTap(widget.onContactTap)),
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
@@ -184,11 +189,11 @@ class _LogoState extends State<_Logo> {
                   ]
                 : [],
           ),
-          child: const Center(
+          child: Center(
             child: Text(
-              'M',
+              I18n.logoLetter,
               style: TextStyle(
-                fontFamily: 'Poppins',
+                fontFamily: I18n.displayFont,
                 color: Colors.white,
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
@@ -230,7 +235,7 @@ class _NavLinkState extends State<_NavLink> {
               Text(
                 widget.label,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: I18n.textFont,
                   color: _hovered ? AppColors.accent : AppColors.textSecondary,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
@@ -268,8 +273,8 @@ class _MobileNavLink extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         child: Text(
           label,
-          style: const TextStyle(
-            fontFamily: 'Inter',
+          style: TextStyle(
+            fontFamily: I18n.textFont,
             color: AppColors.textPrimary,
             fontSize: 16,
             fontWeight: FontWeight.w500,
@@ -328,9 +333,9 @@ class _ResumeButtonState extends State<_ResumeButton> {
               ),
               const SizedBox(width: 8),
               Text(
-                'Resume',
+                I18n.resume,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: I18n.textFont,
                   color: Colors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -390,13 +395,65 @@ class _GitHubButtonState extends State<_GitHubButton> {
               Text(
                 'GitHub',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: I18n.textFont,
                   color: _hovered ? Colors.white : AppColors.accent,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// EN / عربي switch. Changing it rebuilds the whole site in the other
+/// language and direction.
+class _LangToggle extends StatelessWidget {
+  const _LangToggle();
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = LangScope.of(context);
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _pill(scope, AppLang.en, 'EN'),
+          _pill(scope, AppLang.ar, 'عربي'),
+        ],
+      ),
+    );
+  }
+
+  Widget _pill(LangScope scope, AppLang lang, String text) {
+    final selected = I18n.lang == lang;
+    return GestureDetector(
+      onTap: () => scope.onChanged(lang),
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: selected ? AppColors.accent : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontFamily: lang == AppLang.ar ? 'PlexArabic' : I18n.textFont,
+            fontSize: 12.5,
+            fontWeight: FontWeight.w600,
+            color: selected ? Colors.white : AppColors.textSecondary,
           ),
         ),
       ),

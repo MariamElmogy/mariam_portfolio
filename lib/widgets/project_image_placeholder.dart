@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../data/portfolio_data.dart';
 import '../theme/app_theme.dart';
 import '../utils/url_launcher_helper.dart';
+import '../i18n/i18n.dart';
 
 class ProjectImagePlaceholder extends StatefulWidget {
   final ProjectStatus status;
@@ -236,9 +237,9 @@ class _ProjectImagePlaceholderState extends State<ProjectImagePlaceholder>
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        'Screenshot coming soon',
+                        I18n.screenshotSoon,
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: I18n.textFont,
                           color:
                               AppColors.textSecondary.withValues(alpha: 0.45),
                           fontSize: 11,

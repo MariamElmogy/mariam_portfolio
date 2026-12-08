@@ -58,7 +58,7 @@ class SectionTitle extends StatelessWidget {
                 if (prefix.isNotEmpty) TextSpan(text: '$prefix '),
                 TextSpan(
                   text: highlight,
-                  style: const TextStyle(color: AppColors.accent),
+                  style: TextStyle(color: AppColors.accent),
                 ),
               ],
             ),

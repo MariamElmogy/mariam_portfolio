@@ -4,6 +4,7 @@ import '../utils/responsive.dart';
 import '../widgets/content_container.dart';
 import '../widgets/section_title.dart';
 import '../widgets/stat_card.dart';
+import '../i18n/i18n.dart';
 
 class AboutSection extends StatelessWidget {
   const AboutSection({super.key});
@@ -18,12 +19,11 @@ class AboutSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionTitle(
-              eyebrow: 'About Me',
-              prefix: 'Who I',
-              highlight: 'Am',
-              subtitle:
-                  'Passionate about crafting mobile experiences that matter.',
+            SectionTitle(
+              eyebrow: I18n.aboutEyebrow,
+              prefix: I18n.aboutPrefix,
+              highlight: I18n.aboutHighlight,
+              subtitle: I18n.aboutSubtitle,
             ),
             isMobile
                 ? _buildMobileLayout(context)
@@ -62,8 +62,8 @@ class AboutSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Flutter Developer',
-          style: TextStyle(fontFamily: 'Poppins',
+          I18n.role,
+          style: TextStyle(fontFamily: I18n.displayFont,
             color: AppColors.accent,
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -71,24 +71,15 @@ class AboutSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 6),
-        Text('Mariam Elmogy', style: theme.textTheme.headlineLarge),
+        Text(I18n.name, style: theme.textTheme.headlineLarge),
         const SizedBox(height: 20),
         Text(
-          'Flutter developer with 3+ years building and shipping '
-          'cross-platform mobile apps. Currently at Leggera Techs, I own '
-          'six Flutter projects end-to-end — from architecture decisions '
-          'and feature development through to App Store and Google Play '
-          'release. Two of them are live on the App Store.',
+          I18n.aboutBody1,
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: 14),
         Text(
-          'I care deeply about clean architecture, maintainable code, and '
-          'building apps that feel great to use. I ship every app in Arabic '
-          'and English with full RTL support — whether it\'s real-time '
-          'robot interaction over MQTT, in-app subscriptions, or a '
-          'white-label multi-flavor build, I enjoy the full depth of '
-          'the Flutter ecosystem.',
+          I18n.aboutBody2,
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: 32),
@@ -96,11 +87,11 @@ class AboutSection extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: StatCard(value: '3+', label: 'Years Experience'),
+              child: StatCard(value: '3+', label: I18n.yearsExperience),
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: StatCard(value: '6', label: 'Projects Owned'),
+              child: StatCard(value: '6', label: I18n.projectsOwned),
             ),
           ],
         ),
@@ -170,7 +161,7 @@ class _ProfilePhoto extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 '[Profile Photo]',
-                style: TextStyle(fontFamily: 'Inter',
+                style: TextStyle(fontFamily: I18n.textFont,
                   color: AppColors.textSecondary.withValues(alpha: 0.5),
                   fontSize: 11,
                 ),

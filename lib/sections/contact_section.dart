@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../widgets/contact_widgets.dart';
 import '../widgets/content_container.dart';
 import '../widgets/section_title.dart';
+import '../i18n/i18n.dart';
 
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key});
@@ -33,11 +34,10 @@ class ContactSection extends StatelessWidget {
           children: [
             // Heading
             SectionTitle(
-              eyebrow: 'Contact',
-              prefix: "Get In",
-              highlight: 'Touch',
-              subtitle: "I'm open to full-time roles, freelance projects, "
-                  'and international remote opportunities.',
+              eyebrow: I18n.contactEyebrow,
+              prefix: I18n.contactPrefix,
+              highlight: I18n.contactHighlight,
+              subtitle: I18n.contactSubtitle,
             ),
 
             // Contact cards
@@ -102,7 +102,7 @@ class ContactSection extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  '© 2026 Mariam Elmogy',
+                  I18n.footerCopy,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: AppColors.textSecondary.withValues(alpha: 0.7),
                   ),
@@ -119,14 +119,14 @@ class ContactSection extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Designed & built with ',
+                      I18n.footerBuilt,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: AppColors.textSecondary.withValues(alpha: 0.7),
                       ),
                     ),
                     Text(
                       'Flutter',
-                      style: TextStyle(fontFamily: 'Inter',
+                      style: TextStyle(fontFamily: I18n.textFont,
                         color: AppColors.accent.withValues(alpha: 0.9),
                         fontSize: 14,
                         fontWeight: FontWeight.w600,

@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
 import '../utils/url_launcher_helper.dart';
 import '../widgets/hero_buttons.dart';
+import '../i18n/i18n.dart';
 
 class HeroSection extends StatefulWidget {
   final VoidCallback? onViewWorkTap;
@@ -131,8 +132,8 @@ class _HeroSectionState extends State<HeroSection>
                   child: SlideTransition(
                     position: _slideAt(0.0, 0.4),
                     child: Text(
-                      'Hello I\'m',
-                      style: TextStyle(fontFamily: 'Poppins',
+                      I18n.heroGreeting,
+                      style: TextStyle(fontFamily: I18n.displayFont,
                         color: AppColors.accent,
                         fontSize: isMobile ? 20 : 28,
                         fontWeight: FontWeight.w500,
@@ -148,7 +149,7 @@ class _HeroSectionState extends State<HeroSection>
                   child: SlideTransition(
                     position: _slideAt(0.0, 0.5),
                     child: Text(
-                      'Mariam Elmogy',
+                      I18n.name,
                       style:
                           (isMobile
                               ? Theme.of(context).textTheme.displayMedium
@@ -170,8 +171,8 @@ class _HeroSectionState extends State<HeroSection>
                         colors: [AppColors.accent, AppColors.accentLight],
                       ).createShader(bounds),
                       child: Text(
-                        'Flutter Developer',
-                        style: TextStyle(fontFamily: 'Poppins',
+                        I18n.role,
+                        style: TextStyle(fontFamily: I18n.displayFont,
                           color: Colors.white,
                           fontSize: isMobile ? 24 : 36,
                           fontWeight: FontWeight.w600,
@@ -191,13 +192,7 @@ class _HeroSectionState extends State<HeroSection>
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 620),
                       child: Text(
-                        'Flutter developer with 3+ years building and shipping '
-                        'cross-platform mobile apps. Currently the sole Flutter '
-                        'developer at Leggera Techs, owning six Flutter projects '
-                        'end-to-end — architecture, development, testing, and '
-                        'App Store / Google Play release. Two of my apps are live '
-                        'on the App Store. I build in Arabic and English with full '
-                        'RTL support.',
+                        I18n.heroBio,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                               fontSize: isMobile ? 15 : 17,
                             ),
@@ -219,7 +214,7 @@ class _HeroSectionState extends State<HeroSection>
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        'Cairo, Egypt',
+                        I18n.location,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: AppColors.textSecondary.withValues(alpha: 0.9),
                             ),
@@ -239,13 +234,13 @@ class _HeroSectionState extends State<HeroSection>
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               HeroPrimaryButton(
-                                label: 'View My Work',
+                                label: I18n.viewWork,
                                 icon: Icons.arrow_downward_rounded,
                                 onTap: widget.onViewWorkTap ?? () {},
                               ),
                               const SizedBox(height: 12),
                               HeroSecondaryButton(
-                                label: 'Get In Touch',
+                                label: I18n.getInTouch,
                                 onTap: () =>
                                     launchEmail(PortfolioData.email),
                               ),
@@ -268,7 +263,7 @@ class _HeroSectionState extends State<HeroSection>
                                     HeroIconLinkButton(
                                       icon: Icons.description_outlined,
                                       url: PortfolioData.resumeUrl,
-                                      tooltip: 'Resume',
+                                      tooltip: I18n.downloadResume,
                                       isMaterial: true,
                                       isDownload: false,
                                     ),
@@ -283,12 +278,12 @@ class _HeroSectionState extends State<HeroSection>
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               HeroPrimaryButton(
-                                label: 'View My Work',
+                                label: I18n.viewWork,
                                 icon: Icons.arrow_downward_rounded,
                                 onTap: widget.onViewWorkTap ?? () {},
                               ),
                               HeroSecondaryButton(
-                                label: 'Get In Touch',
+                                label: I18n.getInTouch,
                                 onTap: () =>
                                     launchEmail(PortfolioData.email),
                               ),
@@ -305,7 +300,7 @@ class _HeroSectionState extends State<HeroSection>
                               HeroIconLinkButton(
                                 icon: Icons.description_outlined,
                                 url: PortfolioData.resumeUrl,
-                                tooltip: 'Open Resume',
+                                tooltip: I18n.openResume,
                                 isMaterial: true,
                                 isDownload: true,
                               ),

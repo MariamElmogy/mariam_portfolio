@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../i18n/i18n.dart';
 
 class CurrentBadge extends StatelessWidget {
   const CurrentBadge({super.key});
@@ -26,8 +27,8 @@ class CurrentBadge extends StatelessWidget {
           ),
           const SizedBox(width: 5),
           Text(
-            'Current',
-            style: TextStyle(fontFamily: 'Inter',
+            I18n.current,
+            style: TextStyle(fontFamily: I18n.textFont,
               color: AppColors.live,
               fontSize: 11,
               fontWeight: FontWeight.w600,

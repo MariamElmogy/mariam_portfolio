@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../i18n/i18n.dart';
 
 class AvailableBadge extends StatelessWidget {
   const AvailableBadge({super.key});
@@ -27,7 +28,7 @@ class AvailableBadge extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             'Available for new opportunities',
-            style: TextStyle(fontFamily: 'Inter',
+            style: TextStyle(fontFamily: I18n.textFont,
               color: AppColors.live,
               fontSize: 13,
               fontWeight: FontWeight.w500,

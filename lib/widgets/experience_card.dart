@@ -3,6 +3,7 @@ import '../data/portfolio_data.dart';
 import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
 import 'current_badge.dart';
+import '../i18n/i18n.dart';
 
 class ExperienceCard extends StatefulWidget {
   final WorkExperience experience;
@@ -56,7 +57,7 @@ class _ExperienceCardState extends State<ExperienceCard> {
                     const SizedBox(height: 4),
                     Text(
                       widget.experience.period,
-                      style: TextStyle(fontFamily: 'Inter',
+                      style: TextStyle(fontFamily: I18n.textFont,
                         color: AppColors.accent.withValues(alpha: 0.9),
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -80,7 +81,7 @@ class _ExperienceCardState extends State<ExperienceCard> {
                       children: [
                         Text(
                           widget.experience.period,
-                          style: TextStyle(fontFamily: 'Inter',
+                          style: TextStyle(fontFamily: I18n.textFont,
                             color: AppColors.accent.withValues(alpha: 0.9),
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -99,7 +100,7 @@ class _ExperienceCardState extends State<ExperienceCard> {
             children: [
               Text(
                 widget.experience.company,
-                style: TextStyle(fontFamily: 'Inter',
+                style: TextStyle(fontFamily: I18n.textFont,
                   color: AppColors.textPrimary.withValues(alpha: 0.85),
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
@@ -165,8 +166,8 @@ class _ExperienceCardState extends State<ExperienceCard> {
               child: MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: Text(
-                  _expanded ? 'See less' : 'See more',
-                  style: TextStyle(fontFamily: 'Inter', 
+                  _expanded ? I18n.seeLess : I18n.seeMore,
+                  style: TextStyle(fontFamily: I18n.textFont, 
                     color: AppColors.accent,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../data/portfolio_data.dart';
 import '../theme/app_theme.dart';
 import '../widgets/content_container.dart';
 import '../widgets/section_sub_heading.dart';
 import '../widgets/section_title.dart';
+import '../i18n/i18n.dart';
 
 class EducationSection extends StatelessWidget {
   const EducationSection({super.key});
@@ -71,7 +71,7 @@ class EducationSection extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SectionTitle(
+                SectionTitle(
                   eyebrow: 'Education & Credentials',
                   highlight: 'Background',
                 ),
@@ -93,7 +93,7 @@ class EducationSection extends StatelessWidget {
       children: [
         SectionSubHeading(label: 'Education'),
         const SizedBox(height: 16),
-        ...PortfolioData.education.map(
+        ...I18n.education.map(
           (edu) => Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
@@ -118,7 +118,7 @@ class EducationSection extends StatelessWidget {
                     const SizedBox(width: 12),
                     Text(
                       edu.period,
-                      style: TextStyle(fontFamily: 'Inter',
+                      style: TextStyle(fontFamily: I18n.textFont,
                         color: AppColors.accent.withValues(alpha: 0.9),
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -144,7 +144,7 @@ class EducationSection extends StatelessWidget {
                     ),
                     child: Text(
                       edu.detail!,
-                      style: TextStyle(fontFamily: 'Inter',
+                      style: TextStyle(fontFamily: I18n.textFont,
                         color: AppColors.accent.withValues(alpha: 0.9),
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
@@ -174,7 +174,7 @@ class EducationSection extends StatelessWidget {
       children: [
         SectionSubHeading(label: 'Certifications'),
         const SizedBox(height: 16),
-        ...PortfolioData.certifications.map(
+        ...I18n.certificationItems.map(
           (cert) => Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Container(
@@ -254,7 +254,7 @@ class EducationSection extends StatelessWidget {
         const SizedBox(height: 8),
         SectionSubHeading(label: 'Awards'),
         const SizedBox(height: 16),
-        ...PortfolioData.awards.map(
+        ...I18n.awards.map(
           (award) => Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
