@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../data/portfolio_data.dart';
 import '../theme/app_theme.dart';
+import 'brand_icons.dart';
 import '../utils/download_helper.dart';
 import '../utils/url_launcher_helper.dart';
 import '../i18n/i18n.dart';
@@ -29,7 +30,7 @@ class ContactWhatsAppButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _ContactCard(
       iconColor: const Color(0xFF25D366),
-      icon: FontAwesomeIcons.whatsapp,
+      icon: BrandIcon.whatsapp,
       isMaterialIcon: false,
       title: I18n.whatsapp,
       subtitle: I18n.chatDirectly,
@@ -112,8 +113,11 @@ class _ContactCardState extends State<_ContactCard> {
                   child: widget.isMaterialIcon
                       ? Icon(widget.icon as IconData,
                           size: 24, color: widget.iconColor)
-                      : FaIcon(widget.icon as FaIconData,
-                          size: 22, color: widget.iconColor),
+                      : (widget.icon is BrandIcon
+                          ? BrandGlyph(widget.icon as BrandIcon,
+                              size: 22, color: widget.iconColor)
+                          : FaIcon(widget.icon as FaIconData,
+                              size: 22, color: widget.iconColor)),
                 ),
               ),
               const SizedBox(height: 16),

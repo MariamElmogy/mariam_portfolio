@@ -71,6 +71,9 @@ flutter:
     - family: Poppins
       fonts:
         - asset: assets/fonts/Poppins-Regular.ttf
+    - family: BrandIcons
+      fonts:
+        - asset: assets/fonts/BrandIcons.otf
     - family: PlexArabic
       fonts:
         - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf

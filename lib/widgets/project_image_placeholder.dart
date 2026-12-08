@@ -1,8 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../data/portfolio_data.dart';
 import '../theme/app_theme.dart';
+import 'brand_icons.dart';
 import '../utils/url_launcher_helper.dart';
 import '../i18n/i18n.dart';
 
@@ -268,7 +268,7 @@ class _ProjectImagePlaceholderState extends State<ProjectImagePlaceholder>
                           if (widget.appStoreUrl != null)
                             _StoreOverlayButton(
                               url: widget.appStoreUrl!,
-                              icon: FontAwesomeIcons.apple,
+                              icon: BrandIcon.apple,
                               iconSize: 22,
                             ),
                           if (widget.appStoreUrl != null &&
@@ -277,7 +277,7 @@ class _ProjectImagePlaceholderState extends State<ProjectImagePlaceholder>
                           if (widget.playStoreUrl != null)
                             _StoreOverlayButton(
                               url: widget.playStoreUrl!,
-                              icon: FontAwesomeIcons.googlePlay,
+                              icon: BrandIcon.googlePlay,
                               iconSize: 18,
                             ),
                         ],
@@ -296,7 +296,7 @@ class _ProjectImagePlaceholderState extends State<ProjectImagePlaceholder>
 
 class _StoreOverlayButton extends StatefulWidget {
   final String url;
-  final FaIconData icon;
+  final BrandIcon icon;
   final double iconSize;
 
   const _StoreOverlayButton({
@@ -335,7 +335,7 @@ class _StoreOverlayButtonState extends State<_StoreOverlayButton> {
             ),
           ),
           child: Center(
-            child: FaIcon(widget.icon,
+            child: BrandGlyph(widget.icon,
                 color: Colors.white, size: widget.iconSize),
           ),
         ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../data/portfolio_data.dart';
 import '../theme/app_theme.dart';
+import 'brand_icons.dart';
 import '../utils/url_launcher_helper.dart';
 import 'card_link_button.dart';
 import 'project_image_placeholder.dart';
@@ -146,7 +146,7 @@ class _ProjectCardState extends State<ProjectCard> {
                               _StoreLink(
                                 url: widget.project.playStoreUrl!,
                                 label: I18n.googlePlay,
-                                icon: FontAwesomeIcons.googlePlay,
+                                icon: BrandIcon.googlePlay,
                               ),
                           ],
                         ),
@@ -243,12 +243,12 @@ class _ProjectCardState extends State<ProjectCard> {
 class _StoreLink extends StatefulWidget {
   final String url;
   final String? label;
-  final FaIconData icon;
+  final BrandIcon icon;
 
   const _StoreLink({
     required this.url,
     this.label,
-    this.icon = FontAwesomeIcons.apple,
+    this.icon = BrandIcon.apple,
   });
 
   @override
@@ -273,7 +273,7 @@ class _StoreLinkState extends State<_StoreLink> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              FaIcon(widget.icon, size: 13, color: color),
+              BrandGlyph(widget.icon, size: 13, color: color),
               const SizedBox(width: 5),
               Text(
                 widget.label ?? I18n.appStore,

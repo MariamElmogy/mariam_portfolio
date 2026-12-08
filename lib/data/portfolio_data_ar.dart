@@ -144,7 +144,6 @@ class PortfolioDataAr {
       techTags: ['Flutter', 'Dart', 'Flavors', 'REST APIs', 'White-labeling'],
       screenshotUrls: [
         'assets/images/lab-home-visit.jpg',
-        'assets/images/lab_customer_home.png',
         'assets/images/lab-book-test.jpg',
       ],
     ),

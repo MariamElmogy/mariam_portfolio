@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../theme/app_theme.dart';
+import 'brand_icons.dart';
 import '../utils/url_launcher_helper.dart';
 import '../i18n/i18n.dart';
 
@@ -99,7 +99,7 @@ class _AppStoreBadgeState extends State<AppStoreBadge> {
                   ]
                 : [],
           ),
-          child: FaIcon(FontAwesomeIcons.apple,
+          child: BrandGlyph(BrandIcon.apple,
               color: Colors.white, size: 20),
         ),
       ),
@@ -145,7 +145,7 @@ class _PlayStoreBadgeState extends State<PlayStoreBadge> {
                   ]
                 : [],
           ),
-          child: FaIcon(FontAwesomeIcons.googlePlay,
+          child: BrandGlyph(BrandIcon.googlePlay,
               color: Colors.white, size: 18),
         ),
       ),
