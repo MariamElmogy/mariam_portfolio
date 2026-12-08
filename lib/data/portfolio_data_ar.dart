@@ -18,7 +18,7 @@ class PortfolioDataAr {
       bullets: [
         'دعمت اختيار العادات في روى للسوق السعودي عبر تقييم بالذكاء الاصطناعي، ومسار مخصص، وخطط اشتراك؛ وتطبيق العادات في الاختبار النهائي.',
         'بنيت وأطلقت Misimu، تطبيق تجارة إلكترونية مباشر على App Store، يشمل تصفح المنتجات والسلة والدفع.',
-        'طوّرت تطبيق مختبرات بعلامة بيضاء للصيادلة والعملاء، بنظام علامة بيضاء قابل للتهيئة ووحدة flavors مخصصة.',
+        'طوّرت تطبيق مختبرات (white-label) للصيادلة والعملاء، بنظام علامة بيضاء قابل للتهيئة ووحدة flavors مخصصة.',
         'بنيت منصة كتب إلكترونية وصوتية مع مشتريات داخل التطبيق وخطط اشتراك للوصول لمرة واحدة وللمشتركين.',
         'عملت مع فريق ضمان الجودة خلال مراحل الاختبار لتثبيت الإصدارات قبل كل إطلاق.',
         'صممت وقدّمت برنامجًا صيفيًا لتدريب طلاب الجامعات على فلاتر، يغطي أساسيات Dart وإدارة الحالة وتكامل REST API وبناء تطبيق كامل.',
@@ -35,7 +35,7 @@ class PortfolioDataAr {
       summary:
           'صممت وأطلقت تطبيقين لعملاء بشكل مستقل، من البنية إلى الإصدار.',
       bullets: [
-        'بنيت Stretchout، تطبيق تذكير بالتمدد للعاملين عن بُعد، مع تذكيرات مجدولة وإرشادات حركة.',
+        'بنيت Stretch Out، تطبيق تذكير بالتمدد للعاملين عن بُعد، مع تذكيرات مجدولة وإرشادات حركة.',
         'صممت وأطلقت Selsal، تطبيق عقاري للسوق السعودي يتيح للمشترين متابعة تقدم الإنشاء والتسليم على عقاراتهم.',
       ],
     ),
@@ -108,6 +108,7 @@ class PortfolioDataAr {
           'تطبيق عادات وإنتاجية للسوق السعودي: تقييم عادات بالذكاء الاصطناعي، '
           'ومسار مخصص، وخطط اشتراك. في مرحلة الاختبار النهائي والإصدار قيد الانتظار.',
       techTags: ['Flutter', 'Dart', 'ذكاء اصطناعي', 'اشتراكات', 'REST APIs'],
+      screenshotUrls: ['assets/images/rawa-progress.jpg', 'assets/images/rawa-priorities.jpg'],
     ),
     Project(
       title: 'Misimu — تطبيق تجارة إلكترونية',
@@ -131,19 +132,15 @@ class PortfolioDataAr {
       appStoreUrl: 'https://apps.apple.com/eg/app/misimu/id6745457448',
     ),
     Project(
-      title: 'تطبيق مختبرات بعلامة بيضاء',
+      title: 'تطبيق مختبرات — White-label',
       status: ProjectStatus.production,
       description:
           'تطبيقان متكاملان — أحدهما للصيادلة والآخر للعملاء — من قاعدة كود '
-          'واحدة باستخدام Flutter flavors، مع نظام علامة بيضاء قابل للتهيئة '
+          'واحدة باستخدام Flutter flavors، مع نظام white-label قابل للتهيئة '
           'يتيح لكل مختبر تمييز التطبيقين بشكل مستقل.',
-      techTags: ['Flutter', 'Dart', 'Flavors', 'REST APIs', 'علامة بيضاء'],
-      screenshotUrls: [
-        'assets/images/lab_chemist_home.png',
-        'assets/images/lab_customer_home.png',
-        'assets/images/lab_customer_screen.png',
-      ],
-    ),
+      techTags: ['Flutter', 'Dart', 'Flavors', 'REST APIs', 'White-labeling'],
+      screenshotUrls: ['assets/images/sultan-home.jpg'],
+      ),
     Project(
       title: 'منصة كتب إلكترونية وصوتية',
       status: ProjectStatus.production,
@@ -158,11 +155,7 @@ class PortfolioDataAr {
         'اشتراكات',
         'تشغيل صوتي',
       ],
-      screenshotUrls: [
-        'assets/images/book_home.png',
-        'assets/images/book_detail.png',
-        'assets/images/audio_page.png',
-      ],
+      screenshotUrls: ['assets/images/dawen-home.jpg', 'assets/images/dawen-detail.jpg'],
     ),
     Project(
       title: 'Selsal — تطبيق عقاري',
@@ -186,10 +179,10 @@ class PortfolioDataAr {
       appStoreUrl: 'https://apps.apple.com/eg/app/selsal/id6744387094',
     ),
     Project(
-      title: 'Stretchout — تطبيق عافية',
+      title: 'تطبيق Stretch Out',
       status: ProjectStatus.freelance,
       description:
-          'تطبيق عافية يذكّر العاملين عن بُعد بالتمدد، مع تذكيرات مجدولة '
+          'تطبيق Stretch Out يذكّر العاملين عن بُعد بالتمدد، مع تذكيرات مجدولة '
           'وفئات تمدد وإرشادات حركة مع مؤقتات عد تنازلي.',
       techTags: ['Flutter', 'Dart', 'Provider', 'إشعارات محلية'],
       screenshotUrls: [
@@ -242,7 +235,7 @@ class PortfolioDataAr {
         'الحركات',
         'واجهات متجاوبة',
         'التوطين (عربي/إنجليزي)',
-        'العلامة البيضاء',
+        'White-labeling',
       ],
     ),
     SkillGroup(

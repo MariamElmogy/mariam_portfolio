@@ -102,7 +102,7 @@ class _ProjectImagePlaceholderState extends State<ProjectImagePlaceholder>
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      if (widget.screenshotUrls.length >= 3) ...[
+                      if (widget.screenshotUrls.length >= 2) ...[
                         _ScreenshotTile(
                           url: widget.screenshotUrls[0],
                           height: 175,

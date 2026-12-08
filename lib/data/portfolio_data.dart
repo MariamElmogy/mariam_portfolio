@@ -205,6 +205,7 @@ class PortfolioData {
           'Habit and productivity app for the Saudi market: AI habit assessment, '
           'a custom-path option, and subscription plans. In final testing, release pending.',
       techTags: ['Flutter', 'Dart', 'AI', 'Subscriptions', 'REST APIs'],
+      screenshotUrls: ['assets/images/rawa-progress.jpg', 'assets/images/rawa-priorities.jpg'],
     ),
     Project(
       title: 'Misimu — E-commerce App',
@@ -235,12 +236,8 @@ class PortfolioData {
           'codebase using Flutter flavors, with a configurable white-labelling system that lets '
           'each lab brand both apps independently.',
       techTags: ['Flutter', 'Dart', 'Flavors', 'REST APIs', 'White-Label'],
-      screenshotUrls: [
-        'assets/images/lab_chemist_home.png',
-        'assets/images/lab_customer_home.png',
-        'assets/images/lab_customer_screen.png',
-      ],
-    ),
+      screenshotUrls: ['assets/images/sultan-home.jpg'],
+      ),
     Project(
       title: 'Ebook & Audiobook Platform',
       status: ProjectStatus.production,
@@ -255,11 +252,7 @@ class PortfolioData {
         'Subscriptions',
         'Audio Playback',
       ],
-      screenshotUrls: [
-        'assets/images/book_home.png',
-        'assets/images/book_detail.png',
-        'assets/images/audio_page.png',
-      ]
+      screenshotUrls: ['assets/images/dawen-home.jpg', 'assets/images/dawen-detail.jpg'],
     ),
     Project(
       title: 'Selsal — Real Estate App',
