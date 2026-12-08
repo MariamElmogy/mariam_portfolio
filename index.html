@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/mariam_portfolio/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mariam Elmogy — Flutter Developer. Building cross-platform mobile apps with Flutter. Open to remote and international opportunities.">
+  <meta name="keywords" content="Flutter Developer, Mobile Developer, Dart, Cross-platform, Cairo Egypt">
+  <meta name="author" content="Mariam Elmogy">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mariam Elmogy — Flutter Developer">
+  <meta property="og:description" content="Flutter developer with 3+ years building and shipping cross-platform mobile apps.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mariam-elmogy.vercel.app/">
+  <meta property="og:site_name" content="Mariam Elmogy">
+  <meta property="og:image" content="https://mariam-elmogy.vercel.app/icons/Icon-512.png">
+  <meta property="og:image:alt" content="Mariam Elmogy — Flutter Developer">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mariam Elmogy — Flutter Developer">
+  <meta name="twitter:description" content="Flutter developer with 3+ years building and shipping cross-platform mobile apps.">
+  <meta name="twitter:image" content="https://mariam-elmogy.vercel.app/icons/Icon-512.png">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Mariam Elmogy">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Mariam Elmogy — Flutter Developer</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <style>
+    body {
+      background-color: #FAFAFA;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      height: 100vh;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(124, 58, 237, 0.1);
+      border-left-color: #7C3AED;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+  <div class="spinner"></div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
