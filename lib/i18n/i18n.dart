@@ -111,8 +111,8 @@ class I18n {
         "full depth of the Flutter ecosystem.",
         'أهتم كثيرًا بالبنية النظيفة والكود القابل للصيانة وبناء تطبيقات مريحة '
         'في الاستخدام. أطلق كل تطبيق بالعربية والإنجليزية مع دعم كامل للاتجاه '
-        'من اليمين إلى اليسار — سواء كان تفاعلًا فوريًا مع روبوت عبر MQTT أو '
-        'اشتراكات داخل التطبيق أو بناءً بعلامة بيضاء متعدد الـ flavors، أستمتع '
+        'من اليمين إلى اليسار — سواء كان تفاعلًا فوريًا مع روبوت عبر ⁦MQTT⁩ أو '
+        'اشتراكات داخل التطبيق أو بناءً بعلامة بيضاء متعدد الـ ⁦flavors⁩، أستمتع '
         'بكل عمق منظومة فلاتر.',
       );
   static String get yearsExperience => t('Years Experience', 'سنوات خبرة');
@@ -174,7 +174,7 @@ class I18n {
   static String get emailMe => t('Email Me', 'راسليني');
   static String get whatsapp => t('WhatsApp', 'واتساب');
   static String get chatDirectly => t("Let's chat directly", 'لنتحدث مباشرة');
-  static String get footerCopy => t('© 2026 Mariam Elmogy', '© 2026 مريم الموجي');
+  static String get footerCopy => t('© 2026 Mariam Elmogy', '© ⁦2026⁩ مريم الموجي');
   static String get footerBuilt => t('Designed & built with ', 'صُمم وبُني بـ ');
   static String get langToggleLabel => t('عربي', 'EN');
 }
