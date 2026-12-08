@@ -31,3 +31,6 @@ analyzer:
   errors:
     # Bidi isolates are intentional in the Arabic copy.
     text_direction_code_point_in_literal: ignore
+  exclude:
+    - build/**
+    - web/**

@@ -243,7 +243,7 @@ class _ProjectCardState extends State<ProjectCard> {
 class _StoreLink extends StatefulWidget {
   final String url;
   final String? label;
-  final IconData icon;
+  final FaIconData icon;
 
   const _StoreLink({
     required this.url,

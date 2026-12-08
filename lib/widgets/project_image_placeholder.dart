@@ -296,7 +296,7 @@ class _ProjectImagePlaceholderState extends State<ProjectImagePlaceholder>
 
 class _StoreOverlayButton extends StatefulWidget {
   final String url;
-  final IconData icon;
+  final FaIconData icon;
   final double iconSize;
 
   const _StoreOverlayButton({

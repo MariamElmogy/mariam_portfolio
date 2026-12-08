@@ -114,7 +114,7 @@ class PortfolioData {
       bullets: [
         'Supported habit selection in Rawa for the Saudi market with AI assessment, a custom-path option, and subscription plans; the habit app is in final testing.',
         'Built and launched Misimu, a live e-commerce app on the App Store, covering product browsing, cart, and checkout.'
-        'Developed a white-label laboratory app for chemists and customers with a configurable white-labelling system and custom flavors module.',
+            'Developed a white-label laboratory app for chemists and customers with a configurable white-labelling system and custom flavors module.',
         'Built an ebook and audiobook platform with in-app purchases and subscription plans for one-time purchase and subscriber access.',
         'Partnered with the QA team across testing phases to stabilize releases before each launch.',
         'Designed and delivered a summer Flutter training program for college students covering Dart fundamentals, state management, REST API integration, and end-to-end app development.',
@@ -205,7 +205,11 @@ class PortfolioData {
           'Habit and productivity app for the Saudi market: AI habit assessment, '
           'a custom-path option, and subscription plans. In final testing, release pending.',
       techTags: ['Flutter', 'Dart', 'AI', 'Subscriptions', 'REST APIs'],
-      screenshotUrls: ['assets/images/rawa-progress.jpg', 'assets/images/rawa-priorities.jpg'],
+      screenshotUrls: [
+        'assets/images/rawa-priorities.jpg',
+        'assets/images/rawa-progress.jpg',
+        'assets/images/rawa-reminders.jpg',
+      ],
     ),
     Project(
       title: 'Misimu — E-commerce App',
@@ -236,7 +240,11 @@ class PortfolioData {
           'codebase using Flutter flavors, with a configurable white-labelling system that lets '
           'each lab brand both apps independently.',
       techTags: ['Flutter', 'Dart', 'Flavors', 'REST APIs', 'White-Label'],
-            ),
+      screenshotUrls: [
+        'assets/images/lab-home-visit.jpg',
+        'assets/images/lab-book-test.jpg',
+      ],
+    ),
     Project(
       title: 'Ebook & Audiobook Platform',
       status: ProjectStatus.production,
@@ -251,7 +259,11 @@ class PortfolioData {
         'Subscriptions',
         'Audio Playback',
       ],
-      screenshotUrls: ['assets/images/dawen-home.jpg', 'assets/images/dawen-detail.jpg'],
+      screenshotUrls: [
+        'assets/images/dawen-detail.jpg',
+        'assets/images/dawen-home.jpg',
+        'assets/images/dawen-audio.jpg',
+      ],
     ),
     Project(
       title: 'Selsal — Real Estate App',
@@ -368,7 +380,8 @@ class PortfolioData {
       institution:
           'Arab Academy for Science & Technology, Egypt · University of Northampton, UK',
       period: '2019 – 2023',
-      detail: 'GPA 3.61 · First-Class Honours',)
+      detail: 'GPA 3.61 · First-Class Honours',
+    ),
   ];
 
   static const certifications = <Certification>[

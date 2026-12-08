@@ -175,7 +175,7 @@ class _HeroIconLinkButtonState extends State<HeroIconLinkButton> {
                           : AppColors.textSecondary,
                     )
                   : FaIcon(
-                      widget.icon as IconData,
+                      widget.icon as FaIconData,
                       size: 16,
                       color: _hovered
                           ? AppColors.accent

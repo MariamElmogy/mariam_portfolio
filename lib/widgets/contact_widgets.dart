@@ -112,7 +112,7 @@ class _ContactCardState extends State<_ContactCard> {
                   child: widget.isMaterialIcon
                       ? Icon(widget.icon as IconData,
                           size: 24, color: widget.iconColor)
-                      : FaIcon(widget.icon as IconData,
+                      : FaIcon(widget.icon as FaIconData,
                           size: 22, color: widget.iconColor),
                 ),
               ),
@@ -202,7 +202,7 @@ class _ContactSocialButtonState extends State<ContactSocialButton> {
                           _hovered ? AppColors.accent : AppColors.textSecondary,
                     )
                   : FaIcon(
-                      widget.icon as IconData,
+                      widget.icon as FaIconData,
                       size: 18,
                       color:
                           _hovered ? AppColors.accent : AppColors.textSecondary,

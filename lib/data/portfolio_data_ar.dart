@@ -32,8 +32,7 @@ class PortfolioDataAr {
       company: 'عمل حر',
       location: 'عن بُعد',
       period: 'أبريل ⁦2025⁩ – أكتوبر ⁦2025⁩',
-      summary:
-          'صممت وأطلقت تطبيقين لعملاء بشكل مستقل، من البنية إلى الإصدار.',
+      summary: 'صممت وأطلقت تطبيقين لعملاء بشكل مستقل، من البنية إلى الإصدار.',
       bullets: [
         'بنيت ⁦Stretch Out⁩، تطبيق تذكير بالتمدد للعاملين عن بُعد، مع تذكيرات مجدولة وإرشادات حركة.',
         'صممت وأطلقت ⁦Selsal⁩، تطبيق عقاري للسوق السعودي يتيح للمشترين متابعة تقدم الإنشاء والتسليم على عقاراتهم.',
@@ -108,7 +107,11 @@ class PortfolioDataAr {
           'تطبيق عادات وإنتاجية للسوق السعودي: تقييم عادات بالذكاء الاصطناعي، '
           'ومسار مخصص، وخطط اشتراك. في مرحلة الاختبار النهائي والإصدار قيد الانتظار.',
       techTags: ['Flutter', 'Dart', 'ذكاء اصطناعي', 'اشتراكات', 'REST APIs'],
-      screenshotUrls: ['assets/images/rawa-progress.jpg', 'assets/images/rawa-priorities.jpg'],
+      screenshotUrls: [
+        'assets/images/rawa-priorities.jpg',
+        'assets/images/rawa-progress.jpg',
+        'assets/images/rawa-reminders.jpg',
+      ],
     ),
     Project(
       title: '⁦Misimu⁩ — تطبيق تجارة إلكترونية',
@@ -139,7 +142,11 @@ class PortfolioDataAr {
           'واحدة باستخدام ⁦Flutter flavors⁩، مع نظام ⁦white-label⁩ قابل للتهيئة '
           'يتيح لكل مختبر تمييز التطبيقين بشكل مستقل.',
       techTags: ['Flutter', 'Dart', 'Flavors', 'REST APIs', 'White-labeling'],
-            ),
+      screenshotUrls: [
+        'assets/images/lab-home-visit.jpg',
+        'assets/images/lab-book-test.jpg',
+      ],
+    ),
     Project(
       title: 'منصة كتب إلكترونية وصوتية',
       status: ProjectStatus.production,
@@ -154,7 +161,11 @@ class PortfolioDataAr {
         'اشتراكات',
         'تشغيل صوتي',
       ],
-      screenshotUrls: ['assets/images/dawen-home.jpg', 'assets/images/dawen-detail.jpg'],
+      screenshotUrls: [
+        'assets/images/dawen-detail.jpg',
+        'assets/images/dawen-home.jpg',
+        'assets/images/dawen-audio.jpg',
+      ],
     ),
     Project(
       title: '⁦Selsal⁩ — تطبيق عقاري',
@@ -272,7 +283,7 @@ class PortfolioDataAr {
           'الأكاديمية العربية للعلوم والتكنولوجيا، مصر · جامعة نورثهامبتون، المملكة المتحدة',
       period: '2019 – 2023',
       detail: '⁦GPA 3.61⁩ · مرتبة الشرف الأولى',
-    )
+    ),
   ];
 
   static const certifications = <Certification>[

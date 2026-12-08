@@ -1,0 +1,6 @@
+# The site is pre-built (`flutter build web`), so only upload the bundle.
+/*
+!/vercel.json
+!/build
+/build/*
+!/build/web
