@@ -63,7 +63,7 @@ class _FeaturedProjectState extends State<FeaturedProject> {
           Row(
             children: [
               Text(
-                '\u2066${_number(widget.index)} / ${_number(widget.total - 1)}\u2069',
+                '\u2066${_number(widget.index)}\u2069',
                 style: TextStyle(
                   fontFamily: 'InstrumentSerif',
                   fontStyle: FontStyle.italic,
