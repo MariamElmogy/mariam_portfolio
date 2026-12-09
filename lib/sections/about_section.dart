@@ -4,6 +4,7 @@ import '../utils/responsive.dart';
 import '../widgets/content_container.dart';
 import '../widgets/section_title.dart';
 import '../widgets/stat_card.dart';
+import 'hero_section.dart';
 import '../i18n/i18n.dart';
 
 /// A large serif statement on one side, the story and numbers on the other.
@@ -54,6 +55,8 @@ class AboutSection extends StatelessWidget {
               highlight: I18n.aboutHighlight,
             ),
             if (isMobile) ...[
+              Center(child: PortraitCard(width: 240, showRibbon: false)),
+              const SizedBox(height: 28),
               statement,
               const SizedBox(height: 28),
               story,
@@ -64,18 +67,23 @@ class AboutSection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    flex: 5,
+                    flex: 6,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         statement,
+                        const SizedBox(height: 28),
+                        story,
                         const SizedBox(height: 36),
                         stats,
                       ],
                     ),
                   ),
-                  const SizedBox(width: 64),
-                  Expanded(flex: 6, child: story),
+                  const SizedBox(width: 48),
+                  Expanded(
+                    flex: 5,
+                    child: PortraitCard(width: 320, showRibbon: false),
+                  ),
                 ],
               ),
           ],

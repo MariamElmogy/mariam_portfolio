@@ -113,8 +113,6 @@ class _HeroSectionState extends State<HeroSection>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: _copy(context, compact: !isDesktop)),
-              SizedBox(width: isDesktop ? 48 : 28),
-              _reveal(0.25, 0.85, _Portrait(width: isDesktop ? 360 : 260)),
             ],
           ),
           const SizedBox(height: 36),
@@ -125,16 +123,11 @@ class _HeroSectionState extends State<HeroSection>
   }
 
   Widget _mobile(BuildContext context) {
-    final w = MediaQuery.sizeOf(context).width;
     return Padding(
       padding: const EdgeInsets.fromLTRB(22, 28, 22, 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Center(
-            child: _reveal(0.2, 0.8, _Portrait(width: (w * 0.62).clamp(200, 280))),
-          ),
-          const SizedBox(height: 32),
           _copy(context, compact: true, mobile: true),
           const SizedBox(height: 28),
           _reveal(0.5, 1, const _ContactStrip()),
@@ -348,9 +341,10 @@ class _Thing extends StatelessWidget {
 }
 
 /// Arch-framed portrait with a ribbon running across its lower edge.
-class _Portrait extends StatelessWidget {
+class PortraitCard extends StatelessWidget {
   final double width;
-  const _Portrait({required this.width});
+  final bool showRibbon;
+  const PortraitCard({required this.width, this.showRibbon = true, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -396,6 +390,7 @@ class _Portrait extends StatelessWidget {
                             ),
                           ),
                         ),
+                        if (showRibbon)
                         Positioned(
                           left: 0,
                           right: 0,
