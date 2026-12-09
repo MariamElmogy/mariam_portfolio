@@ -238,7 +238,8 @@ class PortfolioData {
       description:
           'Two companion apps — one for chemists and one for customers — built from a single '
           'codebase using Flutter flavors, with a configurable white-labelling system that lets '
-          'each lab brand both apps independently.',
+          'each lab brand both apps independently. Customers follow the driver on a live map from '
+          'booking to the door, and message the driver directly inside the app.',
       techTags: ['Flutter', 'Dart', 'Flavors', 'REST APIs', 'White-Label'],
       screenshotUrls: [
         'assets/images/lab-home-visit.jpg',

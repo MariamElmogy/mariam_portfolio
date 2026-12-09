@@ -140,7 +140,8 @@ class PortfolioDataAr {
       description:
           'تطبيقان متكاملان — أحدهما للصيادلة والآخر للعملاء — من قاعدة كود '
           'واحدة باستخدام ⁦Flutter flavors⁩، مع نظام ⁦white-label⁩ قابل للتهيئة '
-          'يتيح لكل مختبر تمييز التطبيقين بشكل مستقل.',
+          'يتيح لكل مختبر تمييز التطبيقين بشكل مستقل. ويتابع العميل مكان الدرايفر '
+          'على الخريطة من الحجز لحد الباب، ويتواصل مع الدرايفر مباشرة من داخل التطبيق.',
       techTags: ['Flutter', 'Dart', 'Flavors', 'REST APIs', 'White-labeling'],
       screenshotUrls: [
         'assets/images/lab-home-visit.jpg',
