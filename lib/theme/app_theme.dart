@@ -4,22 +4,31 @@ import '../i18n/i18n.dart';
 class AppColors {
   AppColors._();
 
-  static const background = Color(0xFFFAFAFA);
-  static const surface = Color(0xFFF5F3FF);
-  static const card = Color(0xFFFFFFFF);
-  static const cardHover = Color(0xFFEDE9FE);
-  static const accent = Color(0xFF7C3AED);
-  static const accentLight = Color(0xFFA78BFA);
-  static const cyan = Color(0xFF0EA5E9);
-  static const orange = Color(0xFFF97316);
-  static const textPrimary = Color(0xFF1E1B4B);
-  static const textSecondary = Color(0xFF64748B);
-  static const border = Color(0xFFDDD6FE);
+  // Warm, low-glare dark palette. The apricot accent picks up the browns and
+  // skin tones of the profile photo so the page and the portrait feel like
+  // one piece.
+  static const background = Color(0xFF0C0C0E);
+  static const surface = Color(0xFF111114);
+  static const card = Color(0xFF16161A);
+  static const cardHover = Color(0xFF1C1A1D);
+  static const accent = Color(0xFFF3A86B);
+  static const accentLight = Color(0xFFFFCFA3);
+  // Text/icons drawn on top of a solid accent fill.
+  static const onAccent = Color(0xFF1C120A);
+  static const cyan = Color(0xFF67C7EB);
+  static const orange = Color(0xFFF4848F);
+  static const textPrimary = Color(0xFFF4EFE9);
+  static const textSecondary = Color(0xFFA39E98);
+  static const textMuted = Color(0xFF6E6A66);
+  static const border = Color(0xFF27252A);
+  // Frosted glass panels (nav pill, hero card).
+  static const glass = Color(0xB3141417);
+  static const glassBorder = Color(0x1FFFFFFF);
 
-  static const live = Color(0xFF10B981);
-  static const production = Color(0xFF3B82F6);
-  static const freelance = Color(0xFFF59E0B);
-  static const openSource = Color(0xFF8B5CF6);
+  static const live = Color(0xFF34D399);
+  static const production = Color(0xFF60A5FA);
+  static const freelance = Color(0xFFFBBF24);
+  static const openSource = Color(0xFFA78BFA);
 }
 
 class AppTheme {
@@ -28,11 +37,19 @@ class AppTheme {
   static ThemeData get dark {
     return ThemeData(
       useMaterial3: true,
-      colorScheme: const ColorScheme.light(
+      brightness: Brightness.dark,
+      colorScheme: const ColorScheme.dark(
         surface: AppColors.surface,
         primary: AppColors.accent,
-        onPrimary: Colors.white,
+        onPrimary: AppColors.onAccent,
         onSurface: AppColors.textPrimary,
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: AppColors.textPrimary,
+          borderRadius: BorderRadius.circular(6),
+        ),
+        textStyle: const TextStyle(color: AppColors.background, fontSize: 12),
       ),
       scaffoldBackgroundColor: AppColors.background,
       textTheme: const TextTheme().copyWith(

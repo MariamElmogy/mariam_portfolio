@@ -14,8 +14,8 @@ class WorkExperienceSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final isMobile = Responsive.isMobile(context);
 
-    return Container(
-      color: AppColors.background,
+    return SizedBox(
+      width: double.infinity,
       child: ContentContainer(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -339,6 +339,7 @@ class _ColumnHeader extends StatelessWidget {
 
 // ─── Timeline ──────────────────────────────────────────────────────────────────
 
+/// One continuous glowing rail with an icon node per role.
 class _Timeline extends StatelessWidget {
   final List<WorkExperience> experiences;
 
@@ -346,93 +347,126 @@ class _Timeline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = <Widget>[];
-    for (var i = 0; i < experiences.length; i++) {
-      final isLast = i == experiences.length - 1;
-      items.add(_TimelineEntry(experience: experiences[i], isLast: isLast));
-      if (!isLast) {
-        items.add(
-          Row(
-            children: [
-              SizedBox(
-                width: 12,
-                child: Center(
-                  child: Container(
-                    width: 2,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          AppColors.accent.withValues(alpha: 0.4),
-                          AppColors.border,
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      }
-    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: items,
+      children: [
+        for (var i = 0; i < experiences.length; i++)
+          _TimelineEntry(
+            experience: experiences[i],
+            isFirst: i == 0,
+            isLast: i == experiences.length - 1,
+          ),
+      ],
     );
   }
 }
 
 class _TimelineEntry extends StatelessWidget {
   final WorkExperience experience;
+  final bool isFirst;
   final bool isLast;
 
-  const _TimelineEntry({required this.experience, required this.isLast});
+  const _TimelineEntry({
+    required this.experience,
+    required this.isFirst,
+    required this.isLast,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final isMobile = Responsive.isMobile(context);
+    // Narrower rail on phones leaves more room for the card.
+    final railWidth = isMobile ? 28.0 : 40.0;
+    final nodeSize = isMobile ? 28.0 : 36.0;
+    final gap = isMobile ? 12.0 : 18.0;
+    const nodeTop = 14.0;
+
+    // The card alone decides the height; the rail is positioned to fill
+    // whatever height that turns out to be. (No IntrinsicHeight: its
+    // estimate can come up a few pixels short and overflow the card.)
+    return Stack(
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 16),
-          child: _Dot(isCurrent: experience.isCurrent),
+          padding: EdgeInsetsDirectional.only(
+            start: railWidth + gap,
+            bottom: isLast ? 0 : 20,
+          ),
+          child: ExperienceCard(experience: experience),
         ),
-        const SizedBox(width: 20),
-        Expanded(child: ExperienceCard(experience: experience)),
+        PositionedDirectional(
+          start: 0,
+          top: 0,
+          bottom: 0,
+          width: railWidth,
+          child: Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              // Rail: from the node above to the node below.
+              Positioned(
+                top: isFirst ? nodeTop + nodeSize / 2 : 0,
+                bottom: isLast ? null : 0,
+                height: isLast ? nodeTop + nodeSize / 2 : null,
+                child: Container(
+                  width: 2,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        AppColors.accent.withValues(alpha: isFirst ? 0.9 : 0.45),
+                        AppColors.accent.withValues(alpha: isLast ? 0.45 : 0.25),
+                      ],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.accent.withValues(alpha: 0.35),
+                        blurRadius: 8,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                top: nodeTop,
+                child: _Node(isCurrent: experience.isCurrent, size: nodeSize),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }
 }
 
-class _Dot extends StatelessWidget {
+class _Node extends StatelessWidget {
   final bool isCurrent;
+  final double size;
 
-  const _Dot({required this.isCurrent});
+  const _Node({required this.isCurrent, required this.size});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 12,
-      height: 12,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isCurrent ? AppColors.accent : AppColors.surface,
+        color: AppColors.background,
         border: Border.all(
-          color: AppColors.accent,
-          width: isCurrent ? 0 : 2,
+          color: AppColors.accent.withValues(alpha: isCurrent ? 0.9 : 0.4),
+          width: 1.5,
         ),
-        boxShadow: isCurrent
-            ? [
-                BoxShadow(
-                  color: AppColors.accent.withValues(alpha: 0.35),
-                  blurRadius: 8,
-                  spreadRadius: 1,
-                ),
-              ]
-            : null,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.accent.withValues(alpha: isCurrent ? 0.45 : 0.15),
+            blurRadius: isCurrent ? 18 : 10,
+          ),
+        ],
+      ),
+      child: Icon(
+        Icons.work_outline_rounded,
+        size: size * 0.44,
+        color: isCurrent ? AppColors.accent : AppColors.textSecondary,
       ),
     );
   }

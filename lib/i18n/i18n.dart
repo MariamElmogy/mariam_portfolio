@@ -37,6 +37,11 @@ class I18n {
   // Fonts: Inter and Poppins carry no Arabic glyphs.
   static String get displayFont => isAr ? 'PlexArabic' : 'Poppins';
   static String get textFont => isAr ? 'PlexArabic' : 'Inter';
+  // Editorial serif for big headings. Arabic stays on Plex; it has no italic,
+  // so use [serifItalic] instead of hard-coding FontStyle.italic.
+  static String get serifFont => isAr ? 'PlexArabic' : 'InstrumentSerif';
+  static FontStyle get serifItalic =>
+      isAr ? FontStyle.normal : FontStyle.italic;
 
   // Content
   static List<Project> get projects =>
@@ -79,6 +84,49 @@ class I18n {
         'للاتجاه من اليمين إلى اليسار.',
       );
   static String get location => t('Cairo, Egypt', 'القاهرة، مصر');
+  static String get heroHi => t("Hi, I'm", 'مرحبًا، أنا');
+  static String get heroLead => t(
+        'Flutter developer, and three things about me:',
+        'مطوّرة فلاتر، وثلاثة أشياء عني:',
+      );
+  static List<(String, String)> get heroThings => isAr
+      ? const [
+          (
+            'أبني التطبيقات من البداية للنهاية.',
+            'البنية والتطوير والاختبار والإطلاق، أتولى الرحلة كاملة.',
+          ),
+          (
+            'أتعمّق في المشكلات الصعبة.',
+            'من روبوتات تحت الماء إلى الاتصال الفوري عبر ⁦MQTT⁩ '
+                'والمدفوعات داخل التطبيق: لا أتوقف حتى يعمل الحل.',
+          ),
+          (
+            'كود نظيف، دائمًا.',
+            'بنية يسهل على الفرق صيانتها وتوسيعها.',
+          ),
+        ]
+      : const [
+          (
+            'I build apps end-to-end.',
+            'Architecture, development, testing, and release. I own the whole journey.',
+          ),
+          (
+            'I go deep on hard problems.',
+            'Underwater robots, real-time MQTT, in-app payments: '
+                'I keep digging until it works.',
+          ),
+          (
+            'Clean architecture, always.',
+            'Code that teams can maintain and scale.',
+          ),
+        ];
+  static String get basedIn => t('Based in Cairo, Egypt', 'مقيمة في القاهرة، مصر');
+  static String get openToRemote =>
+      t('Open to remote roles', 'متاحة للعمل عن بُعد');
+  static String get photoRibbon =>
+      t('Flutter Developer  ✦  Mobile Apps  ✦  ', 'مطوّرة فلاتر  ✦  تطبيقات موبايل  ✦  ');
+  static String get downloadCv => t('Download CV', 'تحميل السيرة الذاتية');
+  static String get emailLabel => t('Email', 'البريد');
   static String get viewWork => t('View My Work', 'شاهد أعمالي');
   static String get getInTouch => t('Get In Touch', 'تواصل معي');
   static String get openResume => t('Open Resume', 'السيرة الذاتية');

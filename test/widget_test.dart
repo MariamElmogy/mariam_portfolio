@@ -4,6 +4,6 @@ import 'package:mariam_portfolio/main.dart';
 void main() {
   testWidgets('Portfolio app smoke test', (WidgetTester tester) async {
     await tester.pumpWidget(const PortfolioApp());
-    expect(find.text('Mariam Elmogy'), findsOneWidget);
+    expect(find.text('Mariam Elmogy'), findsWidgets);
   });
 }

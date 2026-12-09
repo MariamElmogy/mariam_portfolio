@@ -23,6 +23,17 @@ class _PortfolioAppState extends State<PortfolioApp> {
     if (value == _lang) return;
     I18n.set(value);
     setState(() => _lang = value);
+    // Widgets read their strings from I18n's static getters, which Flutter
+    // can't track, so a plain setState only refreshes widgets that happen to
+    // depend on Theme/Directionality. Mark the whole tree dirty instead:
+    // every build runs again with the new language while all state (scroll
+    // position, expanded cards, animations) is kept.
+    void rebuild(Element element) {
+      element.markNeedsBuild();
+      element.visitChildren(rebuild);
+    }
+
+    (context as Element).visitChildren(rebuild);
   }
 
   @override

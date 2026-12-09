@@ -34,15 +34,15 @@ class _HeroPrimaryButtonState extends State<HeroPrimaryButton> {
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 13),
           decoration: BoxDecoration(
-            color: _hovered ? const Color(0xFF8B85FF) : AppColors.accent,
-            borderRadius: BorderRadius.circular(10),
+            color: _hovered ? AppColors.accentLight : AppColors.accent,
+            borderRadius: BorderRadius.circular(999),
             boxShadow: [
               BoxShadow(
-                color: AppColors.accent.withValues(alpha: _hovered ? 0.4 : 0.2),
-                blurRadius: _hovered ? 20 : 10,
-                offset: const Offset(0, 4),
+                color: AppColors.accent.withValues(alpha: _hovered ? 0.45 : 0.25),
+                blurRadius: _hovered ? 28 : 16,
+                offset: const Offset(0, 6),
               ),
             ],
           ),
@@ -52,13 +52,17 @@ class _HeroPrimaryButtonState extends State<HeroPrimaryButton> {
               Text(
                 widget.label,
                 style: TextStyle(fontFamily: I18n.textFont,
-                  color: Colors.white,
-                  fontSize: 15,
+                  color: AppColors.onAccent,
+                  fontSize: 14.5,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(width: 8),
-              Icon(widget.icon, color: Colors.white, size: 16),
+              AnimatedSlide(
+                duration: const Duration(milliseconds: 200),
+                offset: Offset(0, _hovered ? 0.15 : 0),
+                child: Icon(widget.icon, color: AppColors.onAccent, size: 16),
+              ),
             ],
           ),
         ),
@@ -69,11 +73,13 @@ class _HeroPrimaryButtonState extends State<HeroPrimaryButton> {
 
 class HeroSecondaryButton extends StatefulWidget {
   final String label;
+  final IconData? icon;
   final VoidCallback onTap;
 
   const HeroSecondaryButton({
     super.key,
     required this.label,
+    this.icon,
     required this.onTap,
   });
 
@@ -86,6 +92,7 @@ class _HeroSecondaryButtonState extends State<HeroSecondaryButton> {
 
   @override
   Widget build(BuildContext context) {
+    final fg = _hovered ? AppColors.accent : AppColors.textPrimary;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
@@ -94,22 +101,34 @@ class _HeroSecondaryButtonState extends State<HeroSecondaryButton> {
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 13),
           decoration: BoxDecoration(
             color: _hovered
-                ? AppColors.accent.withValues(alpha: 0.1)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(10),
-            border:
-                Border.all(color: AppColors.accent.withValues(alpha: 0.6)),
-          ),
-          child: Text(
-            widget.label,
-            style: TextStyle(fontFamily: I18n.textFont, 
-              color: _hovered ? AppColors.accent : AppColors.textPrimary,
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
+                ? AppColors.accent.withValues(alpha: 0.08)
+                : Colors.white.withValues(alpha: 0.03),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: _hovered
+                  ? AppColors.accent.withValues(alpha: 0.6)
+                  : AppColors.glassBorder,
             ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                widget.label,
+                style: TextStyle(fontFamily: I18n.textFont,
+                  color: fg,
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              if (widget.icon != null) ...[
+                const SizedBox(width: 8),
+                Icon(widget.icon, color: fg, size: 16),
+              ],
+            ],
           ),
         ),
       ),

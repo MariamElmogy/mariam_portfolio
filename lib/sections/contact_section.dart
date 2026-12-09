@@ -15,12 +15,12 @@ class ContactSection extends StatelessWidget {
     final theme = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+        gradient: RadialGradient(
+          center: Alignment.bottomCenter,
+          radius: 1.1,
           colors: [
-            AppColors.background,
-            AppColors.accent.withValues(alpha: 0.06),
+            AppColors.accent.withValues(alpha: 0.10),
+            AppColors.accent.withValues(alpha: 0),
           ],
         ),
         border: const Border(
@@ -38,6 +38,7 @@ class ContactSection extends StatelessWidget {
               prefix: I18n.contactPrefix,
               highlight: I18n.contactHighlight,
               subtitle: I18n.contactSubtitle,
+              centered: true,
             ),
 
             // Contact cards

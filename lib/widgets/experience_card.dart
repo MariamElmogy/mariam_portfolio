@@ -96,7 +96,9 @@ class _ExperienceCardState extends State<ExperienceCard> {
                   ],
                 ),
           const SizedBox(height: 6),
-          Row(
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: 2,
             children: [
               Text(
                 widget.experience.company,

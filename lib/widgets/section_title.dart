@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../utils/responsive.dart';
+import '../i18n/i18n.dart';
 
+/// Editorial section heading: a small outlined pill, then a large serif
+/// title whose key word is set in italic accent.
 class SectionTitle extends StatelessWidget {
   final String eyebrow;
   final String prefix;
   final String highlight;
   final String? subtitle;
+  final bool centered;
 
   const SectionTitle({
     super.key,
@@ -13,67 +18,77 @@ class SectionTitle extends StatelessWidget {
     this.prefix = '',
     required this.highlight,
     this.subtitle,
+    this.centered = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final isMobile = Responsive.isMobile(context);
+    final align =
+        centered ? CrossAxisAlignment.center : CrossAxisAlignment.start;
+    final textAlign = centered ? TextAlign.center : TextAlign.start;
+
     return SizedBox(
       width: double.infinity,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: align,
         children: [
-          Text(
-            eyebrow.toUpperCase(),
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: AppColors.accent,
-              letterSpacing: 2.5,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: AppColors.glassBorder),
+              color: Colors.white.withValues(alpha: 0.03),
             ),
-          ), //   Row(
-          //   children: [
-          //     Container(
-          //       width: 3,
-          //       height: 18,
-          //       decoration: BoxDecoration(
-          //         color: AppColors.accent,
-          //         borderRadius: BorderRadius.circular(2),
-          //       ),
-          //     ),
-          //     const SizedBox(width: 10),
-          //     Text(
-          //       eyebrow.toUpperCase(),
-          //       style: theme.textTheme.labelMedium?.copyWith(
-          //         color: AppColors.accent,
-          //         letterSpacing: 2.5,
-          //       ),
-          //     ),
-          //   ],
-          // ),
-          const SizedBox(height: 14),
+            child: Text(
+              eyebrow,
+              style: TextStyle(
+                fontFamily: I18n.textFont,
+                color: AppColors.textSecondary,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                letterSpacing: 0.3,
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
           RichText(
-            textAlign: TextAlign.center,
+            textAlign: textAlign,
             text: TextSpan(
-              style: theme.textTheme.displaySmall,
+              style: TextStyle(
+                fontFamily: I18n.serifFont,
+                color: AppColors.textPrimary,
+                fontSize: isMobile ? 44 : 64,
+                height: 1.05,
+                letterSpacing: I18n.isAr ? 0 : -1,
+                fontWeight: I18n.isAr ? FontWeight.w600 : FontWeight.w400,
+              ),
               children: [
                 if (prefix.isNotEmpty) TextSpan(text: '$prefix '),
                 TextSpan(
                   text: highlight,
-                  style: TextStyle(color: AppColors.accent),
+                  style: TextStyle(
+                    color: AppColors.accent,
+                    fontStyle: I18n.serifItalic,
+                  ),
                 ),
               ],
             ),
           ),
           if (subtitle != null) ...[
-            const SizedBox(height: 12),
-            Text(
-              subtitle!,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: AppColors.textSecondary,
+            const SizedBox(height: 14),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: Text(
+                subtitle!,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                textAlign: textAlign,
               ),
-              textAlign: TextAlign.center,
             ),
           ],
-          const SizedBox(height: 52),
+          SizedBox(height: isMobile ? 40 : 56),
         ],
       ),
     );

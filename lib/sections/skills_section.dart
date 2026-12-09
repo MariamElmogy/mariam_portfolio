@@ -10,8 +10,8 @@ class SkillsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: AppColors.background,
+    return SizedBox(
+      width: double.infinity,
       child: ContentContainer(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

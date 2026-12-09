@@ -7,6 +7,7 @@ import '../sections/skills_section.dart';
 import '../sections/work_experience_section.dart';
 import '../theme/app_theme.dart';
 import '../widgets/nav_bar.dart';
+import '../widgets/page_backdrop.dart';
 import '../widgets/scroll_reveal.dart';
 
 class HomePage extends StatefulWidget {
@@ -24,6 +25,28 @@ class _HomePageState extends State<HomePage> {
   final _projectsKey = GlobalKey();
   final _skillsKey = GlobalKey();
   final _contactKey = GlobalKey();
+  final _activeSection = ValueNotifier<int>(-1);
+
+  // Same order as the nav links.
+  List<GlobalKey> get _sectionKeys =>
+      [_projectsKey, _aboutKey, _experienceKey, _skillsKey, _contactKey];
+
+  /// The last section whose top has scrolled past the upper third of the
+  /// screen; -1 while the hero is in view.
+  void _updateActiveSection() {
+    final probe = MediaQuery.sizeOf(context).height * 0.35;
+    var active = -1;
+    for (var i = 0; i < _sectionKeys.length; i++) {
+      final box =
+          _sectionKeys[i].currentContext?.findRenderObject() as RenderBox?;
+      if (box == null || !box.attached) continue;
+      if (box.localToGlobal(Offset.zero).dy <= probe) active = i;
+    }
+    // At the very bottom the short Contact section never reaches the probe.
+    final pos = _scrollController.position;
+    if (pos.pixels >= pos.maxScrollExtent - 4) active = _sectionKeys.length - 1;
+    _activeSection.value = active;
+  }
 
   void _scrollToTop() {
     _scrollController.animateTo(
@@ -48,6 +71,7 @@ class _HomePageState extends State<HomePage> {
   void dispose() {
     _scrollController.dispose();
     _scrollNotifier.dispose();
+    _activeSection.dispose();
     super.dispose();
   }
 
@@ -55,37 +79,28 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Column(
+      body: Stack(
         children: [
-          NavBar(
-            onHeroTap: _scrollToTop,
-            onAboutTap: () => _scrollTo(_aboutKey),
-            onExperienceTap: () => _scrollTo(_experienceKey),
-            onProjectsTap: () => _scrollTo(_projectsKey),
-            onSkillsTap: () => _scrollTo(_skillsKey),
-            onContactTap: () => _scrollTo(_contactKey),
-          ),
-          Expanded(
-            child: NotificationListener<ScrollNotification>(
-              onNotification: (n) {
-                _scrollNotifier.value = _scrollController.offset;
-                return false;
-              },
-              child: ScrollRevealScope(
-                notifier: _scrollNotifier,
-                child: SingleChildScrollView(
-                  controller: _scrollController,
+          NotificationListener<ScrollNotification>(
+            onNotification: (n) {
+              _scrollNotifier.value = _scrollController.offset;
+              _updateActiveSection();
+              return false;
+            },
+            child: ScrollRevealScope(
+              notifier: _scrollNotifier,
+              child: SingleChildScrollView(
+                controller: _scrollController,
+                child: GridBackdrop(
                   child: Column(
                     children: [
                       HeroSection(
                         onViewWorkTap: () => _scrollTo(_projectsKey),
                       ),
                       ScrollReveal(
-                        delay: const Duration(milliseconds: 0),
                         child: ProjectsSection(key: _projectsKey),
                       ),
                       ScrollReveal(
-                        delay: const Duration(milliseconds: 0),
                         child: AboutSection(key: _aboutKey),
                       ),
                       ScrollReveal(
@@ -93,17 +108,29 @@ class _HomePageState extends State<HomePage> {
                         child: WorkExperienceSection(key: _experienceKey),
                       ),
                       ScrollReveal(
-                        delay: const Duration(milliseconds: 0),
                         child: SkillsSection(key: _skillsKey),
                       ),
                       ScrollReveal(
-                        delay: const Duration(milliseconds: 0),
                         child: ContactSection(key: _contactKey),
                       ),
                     ],
                   ),
                 ),
               ),
+            ),
+          ),
+          Positioned(
+            top: 16,
+            left: 0,
+            right: 0,
+            child: NavBar(
+              activeIndex: _activeSection,
+              onHeroTap: _scrollToTop,
+              onAboutTap: () => _scrollTo(_aboutKey),
+              onExperienceTap: () => _scrollTo(_experienceKey),
+              onProjectsTap: () => _scrollTo(_projectsKey),
+              onSkillsTap: () => _scrollTo(_skillsKey),
+              onContactTap: () => _scrollTo(_contactKey),
             ),
           ),
         ],
