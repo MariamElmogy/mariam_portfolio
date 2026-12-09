@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
 import '../utils/url_launcher_helper.dart';
 import '../i18n/i18n.dart';
+import 'brand_icons.dart';
 
 // Soft per-project tints, picked by position so neighbouring tiles differ.
 const _tints = <Color>[
@@ -715,6 +716,36 @@ class _TagChip extends StatelessWidget {
   }
 }
 
+/// Either a Font Awesome glyph or one of the bundled brand glyphs.
+///
+/// The release web build's icon tree-shaker drops the App Store and Google Play
+/// glyphs from the Font Awesome brands font (only the GitHub one survives), so
+/// those two come from the three-glyph BrandIcons font instead.
+class _LinkIcon {
+  final FaIconData? fa;
+  final BrandIcon? brand;
+
+  const _LinkIcon.fa(FaIconData this.fa) : brand = null;
+  const _LinkIcon.brand(BrandIcon this.brand) : fa = null;
+}
+
+class _LinkGlyph extends StatelessWidget {
+  final _LinkIcon icon;
+  final double size;
+  final Color color;
+
+  const _LinkGlyph(this.icon, {super.key, required this.size, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    final brand = icon.brand;
+    if (brand != null) {
+      return BrandGlyph(brand, size: size, color: color);
+    }
+    return FaIcon(icon.fa!, size: size, color: color);
+  }
+}
+
 /// Store / source / website links as small underlined text links.
 class _LinkRow extends StatelessWidget {
   final Project project;
@@ -723,13 +754,13 @@ class _LinkRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final links = <(String, FaIconData?, String)>[
+    final links = <(String, _LinkIcon?, String)>[
       if (project.appStoreUrl != null)
-        (I18n.appStore, FontAwesomeIcons.apple, project.appStoreUrl!),
+        (I18n.appStore, const _LinkIcon.brand(BrandIcon.apple), project.appStoreUrl!),
       if (project.playStoreUrl != null)
-        (I18n.googlePlay, FontAwesomeIcons.googlePlay, project.playStoreUrl!),
+        (I18n.googlePlay, const _LinkIcon.brand(BrandIcon.googlePlay), project.playStoreUrl!),
       if (project.githubUrl != null)
-        (I18n.viewSource, FontAwesomeIcons.github, project.githubUrl!),
+        (I18n.viewSource, const _LinkIcon.fa(FontAwesomeIcons.github), project.githubUrl!),
       if (project.websiteUrl != null)
         (I18n.viewProject, null, project.websiteUrl!),
     ];
@@ -748,7 +779,7 @@ class _LinkRow extends StatelessWidget {
 
 class _TextLink extends StatefulWidget {
   final String label;
-  final FaIconData? icon;
+  final _LinkIcon? icon;
   final String url;
   const _TextLink({required this.label, this.icon, required this.url});
 
@@ -773,7 +804,7 @@ class _TextLinkState extends State<_TextLink> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (widget.icon != null) ...[
-              FaIcon(widget.icon!, size: 12, color: c),
+              _LinkGlyph(widget.icon!, size: 12, color: c),
               const SizedBox(width: 6),
             ],
             Text(
@@ -798,7 +829,7 @@ class _TextLinkState extends State<_TextLink> {
 
 class _PillLink extends StatefulWidget {
   final String label;
-  final FaIconData? icon;
+  final _LinkIcon? icon;
   final String url;
   const _PillLink({required this.label, this.icon, required this.url});
 
@@ -828,7 +859,7 @@ class _PillLinkState extends State<_PillLink> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (widget.icon != null) ...[
-                FaIcon(widget.icon!, size: 14, color: AppColors.onAccent),
+                _LinkGlyph(widget.icon!, size: 14, color: AppColors.onAccent),
                 const SizedBox(width: 8),
               ],
               Text(

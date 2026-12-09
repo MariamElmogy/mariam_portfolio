@@ -76,6 +76,9 @@ flutter:
         - asset: assets/fonts/InstrumentSerif-Regular.ttf
         - asset: assets/fonts/InstrumentSerif-Italic.ttf
           style: italic
+    - family: BrandIcons
+      fonts:
+        - asset: assets/fonts/BrandIcons.otf
     - family: PlexArabic
       fonts:
         - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
