@@ -734,7 +734,7 @@ class _LinkGlyph extends StatelessWidget {
   final double size;
   final Color color;
 
-  const _LinkGlyph(this.icon, {super.key, required this.size, required this.color});
+  const _LinkGlyph(this.icon, {required this.size, required this.color});
 
   @override
   Widget build(BuildContext context) {
